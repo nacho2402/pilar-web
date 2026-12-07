@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Municipalidad de Pilar · Córdoba</title>
+<meta name="description" content="Portal oficial de la Municipalidad de Pilar, Córdoba. Trámites, turnos online, guía comercial y servicios al vecino.">
+<link rel="icon" type="image/png" href="img/escudo-violeta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- Barra superior -->
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <span id="hoy" class="topbar__date"></span>
+    <div class="topbar__links">
+      <a href="tel:107">🚑 Emergencias 107</a>
+      <a href="tel:100">🚒 Bomberos 100</a>
+      <a href="tel:101">🚓 Policía 101</a>
+    </div>
+    <div class="topbar__tools">
+      <button class="tbtn" data-a11y="font-" title="Achicar texto" aria-label="Achicar texto">A−</button>
+      <button class="tbtn" data-a11y="font+" title="Agrandar texto" aria-label="Agrandar texto">A+</button>
+      <button class="tbtn" data-a11y="contrast" title="Alto contraste" aria-label="Alto contraste">◐</button>
+      <a class="soc" href="https://www.instagram.com/pilarmunicipalidad" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-9.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>
+      <a class="soc" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a>
+      <a class="soc" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a href="#/" class="brand" aria-label="Inicio - Municipalidad de Pilar">
+      <img src="img/logo-blanco.png" alt="Municipalidad de Pilar" class="brand__logo">
+    </a>
+    <nav class="nav" id="nav" aria-label="Menú principal">
+      <ul class="nav__list">
+        <li class="nav__item has-sub">
+          <button class="nav__link">Municipio <i class="chev"></i></button>
+          <div class="sub">
+            <a href="#/municipio">Intendencia</a>
+            <a href="#/municipio#gabinete">Gabinete</a>
+            <a href="#/municipio#concejo">Concejo Deliberante</a>
+            <a href="#/municipio#boletin">Boletín Oficial</a>
+            <a href="#/municipio#historia">Historia de Pilar</a>
+            <a href="#/municipio#transparencia">Transparencia</a>
+          </div>
+        </li>
+        <li class="nav__item has-sub has-mega">
+          <button class="nav__link">Trámites <i class="chev"></i></button>
+          <div class="sub mega" id="megaTramites"></div>
+        </li>
+        <li class="nav__item has-sub">
+          <button class="nav__link">Servicios <i class="chev"></i></button>
+          <div class="sub">
+            <a href="#/reclamos">Reclamos y sugerencias</a>
+            <a href="#/servicio/recoleccion">Recolección de residuos</a>
+            <a href="#/servicio/salud">Salud · Dispensarios</a>
+            <a href="#/servicio/deportes">Deportes</a>
+            <a href="#/servicio/cultura">Cultura y Educación</a>
+            <a href="#/servicio/accion-social">Desarrollo Social</a>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="#/comercios">Comercios</a></li>
+        <li class="nav__item has-sub">
+          <button class="nav__link">Turismo <i class="chev"></i></button>
+          <div class="sub">
+            <a href="#/servicio/turismo">Qué hacer en Pilar</a>
+            <a href="#/comercios?rubro=Gastronomía">Dónde comer</a>
+            <a href="#/comercios?rubro=Alojamiento">Dónde dormir</a>
+            <a href="#/agenda">Agenda de eventos</a>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="#/noticias">Noticias</a></li>
+        <li class="nav__item"><a class="nav__link" href="#/contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn" id="openSearch" aria-label="Buscar"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 016.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1110 2zm0 2a6 6 0 100 12 6 6 0 000-12z"/></svg></button>
+      <a href="#/turnos" class="btn btn--sun">Turnos online</a>
+      <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <img src="img/logo-blanco.png" alt="Municipalidad de Pilar" class="footer__logo">
+      <p class="footer__txt">Trabajamos todos los días para que Pilar sea una ciudad más cercana, simple y moderna para sus vecinos.</p>
+      <div class="footer__soc">
+        <a class="soc soc--lg" href="https://www.instagram.com/pilarmunicipalidad" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-9.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>
+        <a class="soc soc--lg" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a>
+        <a class="soc soc--lg" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Trámites frecuentes</h4>
+      <a href="#/tramites/pasaporte">Pasaporte</a>
+      <a href="#/tramites/dni">DNI</a>
+      <a href="#/tramites/licencia-de-conducir">Licencia de conducir</a>
+      <a href="#/tramites/habilitacion-comercial">Habilitación comercial</a>
+      <a href="#/tramites/tasas-municipales">Pago de tasas</a>
+    </div>
+    <div>
+      <h4>El vecino</h4>
+      <a href="#/turnos">Turnos online</a>
+      <a href="#/turnos?ver=mis">Mis turnos</a>
+      <a href="#/reclamos">Reclamos</a>
+      <a href="#/comercios">Guía de comercios</a>
+      <a href="#/comercios?alta=1">Registrá tu comercio</a>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <p>📍 Palacio Municipal · Pilar, Córdoba (X5972)</p>
+      <p>☎ (03572) 000-000 <small class="demo">dato de ejemplo</small></p>
+      <p>✉ contacto@pilar.gob.ar <small class="demo">dato de ejemplo</small></p>
+      <p>🕗 Lunes a viernes de 7 a 13 hs</p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="wrap">© <span id="anio"></span> Municipalidad de Pilar · Córdoba, Argentina — Prototipo de demostración</div>
+  </div>
+</footer>
+
+<!-- Búsqueda -->
+<div class="overlay" id="searchOverlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Buscar en el sitio">
+    <div class="search-box__head">
+      <svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 016.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1110 2zm0 2a6 6 0 100 12 6 6 0 000-12z"/></svg>
+      <input id="searchInput" type="search" placeholder="Buscá trámites, servicios, comercios, noticias…" autocomplete="off">
+      <button class="icon-btn" id="closeSearch" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+  </div>
+</div>
+
+<!-- Modal genérico -->
+<div class="overlay" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="icon-btn modal__close" data-close aria-label="Cerrar">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Asistente -->
+<button class="fab" id="fab" aria-label="Asistente virtual"><img src="img/escudo-blanco.png" alt=""><span>¿Te ayudo?</span></button>
+<div class="chat" id="chat" hidden>
+  <div class="chat__head"><img src="img/escudo-blanco.png" alt=""> <div><b>Asistente Pilar</b><small>Respuestas al instante</small></div><button class="icon-btn" id="chatClose" aria-label="Cerrar">✕</button></div>
+  <div class="chat__body" id="chatBody"></div>
+  <form class="chat__form" id="chatForm"><input id="chatInput" placeholder="Escribí tu consulta…" autocomplete="off"><button class="btn btn--primary">➤</button></form>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
