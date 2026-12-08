@@ -29,7 +29,7 @@ $("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.ta
 /* ---------- Mapas ---------- */
 let maps = [];
 function makeMap(el, opts = {}) {
-  if (!window.L) { el.innerHTML = '<div class="empty"><b>🗺️</b>El mapa necesita conexión a internet.</div>'; return null; }
+  if (!window.L) { el.innerHTML = '<div class="empty"><b><i class=ic style=-webkit-mask-image:url(img/icons/map.png);mask-image:url(img/icons/map.png)></i></b>El mapa necesita conexión a internet.</div>'; return null; }
   const m = L.map(el, { scrollWheelZoom: false, ...opts }).setView(opts.center || PILAR_CENTER, opts.zoom || 15);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
   maps.push(m); setTimeout(() => m.invalidateSize(), 120); return m;
@@ -81,8 +81,8 @@ function searchIndex() {
     ...getComercios().map(c => ({ g: "Comercios", icon: rubroIcon(c.rubro), t: c.nombre, d: `${c.rubro} · ${c.dir}`, h: `#/comercios?id=${c.id}` })),
     ...Object.entries(SERVICIOS).map(([k, s]) => ({ g: "Servicios", icon: s.icon, t: s.titulo, d: s.texto, h: `#/servicio/${k}` })),
     ...NOTICIAS.map(n => ({ g: "Noticias", icon: n.icon, t: n.titulo, d: n.bajada, h: `#/noticias/${n.id}` })),
-    { g: "Servicios", icon: "📢", t: "Reclamos y sugerencias", d: "Baches, luminarias, residuos", h: "#/reclamos" },
-    { g: "Servicios", icon: "📅", t: "Turnos online", d: "Sacá o cancelá tu turno", h: "#/turnos" },
+    { g: "Servicios", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/megaphone.png);mask-image:url(img/icons/megaphone.png)></i>", t: "Reclamos y sugerencias", d: "Baches, luminarias, residuos", h: "#/reclamos" },
+    { g: "Servicios", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/calendar.png);mask-image:url(img/icons/calendar.png)></i>", t: "Turnos online", d: "Sacá o cancelá tu turno", h: "#/turnos" },
   ];
 }
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -93,7 +93,7 @@ function doSearch(q) {
 function renderSearch(q) {
   const box = $("#searchResults"), r = doSearch(q);
   if (!q.trim()) { box.innerHTML = `<div class="sr-group">Más buscados</div>` + ["pasaporte", "dni", "licencia-de-conducir", "tasas-municipales"].map(s => { const t = tramite(s); return `<a class="sr" href="#/tramites/${s}"><span>${t.icon}</span><div><b>${t.titulo}</b></div></a>`; }).join(""); return; }
-  if (!r.length) { box.innerHTML = `<div class="empty"><b>🔎</b>No encontramos resultados para “${esc(q)}”.<br>Probá con otra palabra o consultá al asistente.</div>`; return; }
+  if (!r.length) { box.innerHTML = `<div class="empty"><b><i class=ic style=-webkit-mask-image:url(img/icons/search.png);mask-image:url(img/icons/search.png)></i></b>No encontramos resultados para “${esc(q)}”.<br>Probá con otra palabra o consultá al asistente.</div>`; return; }
   let html = "", g = "";
   r.slice(0, 14).forEach(i => { if (i.g !== g) { g = i.g; html += `<div class="sr-group">${g}</div>`; } html += `<a class="sr" href="${i.h}"><span>${i.icon}</span><div><b>${esc(i.t)}</b><small>${esc(i.d).slice(0, 80)}</small></div></a>`; });
   box.innerHTML = html;
@@ -122,7 +122,7 @@ const phead = (title, sub, crumbs = [], icon = "") => `
 
 const tcard = t => `<a class="card tcard" href="#/tramites/${t.slug}">
   <div class="tcard__ic">${t.icon}</div><h3>${t.titulo}</h3><p>${t.resumen}</p>
-  <div class="tcard__meta"><span class="pill">${cat(t.cat).nombre}</span>${t.turno ? '<span class="pill pill--sun">📅 Con turno</span>' : ""}${t.online ? '<span class="pill pill--ok">💻 Online</span>' : ""}</div></a>`;
+  <div class="tcard__meta"><span class="pill">${cat(t.cat).nombre}</span>${t.turno ? '<span class="pill pill--sun"><i class=ic style=-webkit-mask-image:url(img/icons/calendar.png);mask-image:url(img/icons/calendar.png)></i> Con turno</span>' : ""}${t.online ? '<span class="pill pill--ok"><i class=ic style=-webkit-mask-image:url(img/icons/laptop.png);mask-image:url(img/icons/laptop.png)></i> Online</span>' : ""}</div></a>`;
 
 const newsCard = n => `<a class="card news" href="#/noticias/${n.id}">
   <div class="news__img" style="background:${n.color}"><span class="news__cat">${n.cat}</span>${n.icon}</div>
@@ -143,14 +143,14 @@ pages.home = () => {
       <input name="q" placeholder="¿Qué necesitás? Ej: pasaporte, licencia, tasas…" aria-label="Buscar trámite">
       <button class="btn btn--primary">Buscar</button>
     </form>
-    <div class="hero-tags"><a href="#/tramites/pasaporte">🛂 Pasaporte</a><a href="#/tramites/dni">🪪 DNI</a><a href="#/tramites/licencia-de-conducir">🚗 Licencia</a><a href="#/comercios">📍 Guía comercial</a></div>
+    <div class="hero-tags"><a href="#/tramites/pasaporte"><i class=ic style=-webkit-mask-image:url(img/icons/passport.png);mask-image:url(img/icons/passport.png)></i> Pasaporte</a><a href="#/tramites/dni"><i class=ic style=-webkit-mask-image:url(img/icons/identification-documents.png);mask-image:url(img/icons/identification-documents.png)></i> DNI</a><a href="#/tramites/licencia-de-conducir"><i class=ic style=-webkit-mask-image:url(img/icons/car.png);mask-image:url(img/icons/car.png)></i> Licencia</a><a href="#/comercios"><i class=ic style=-webkit-mask-image:url(img/icons/marker.png);mask-image:url(img/icons/marker.png)></i> Guía comercial</a></div>
   </div></div>
   <svg class="hero__waves" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#FBF9FB" d="M0 50c80-30 160-30 240 0s160 30 240 0 160-30 240 0 160 30 240 0 160-30 240 0 160 30 240 0v40H0z"/></svg>
 </section>
 
 <section class="quick"><div class="wrap quick__grid">
-  ${[["📅", "Turnos online", "Sacá, consultá o cancelá", "#/turnos"], ["🛂", "Pasaporte", "Requisitos y turnos", "#/tramites/pasaporte"], ["💳", "Pagar tasas", "Inmueble, comercio y auto", "#/tramites/tasas-municipales"], ["📢", "Reclamos", "Baches, luces, residuos", "#/reclamos"],
-     ["🚗", "Licencia de conducir", "Original y renovación", "#/tramites/licencia-de-conducir"], ["📍", "Guía comercial", "Comercios en el mapa", "#/comercios"], ["🏪", "Registrá tu comercio", "Aparecé en el mapa", "#/comercios?alta=1"], ["🗂️", "Todos los trámites", "Guía completa", "#/tramites"]]
+  ${[["<i class=ic style=-webkit-mask-image:url(img/icons/calendar.png);mask-image:url(img/icons/calendar.png)></i>", "Turnos online", "Sacá, consultá o cancelá", "#/turnos"], ["<i class=ic style=-webkit-mask-image:url(img/icons/passport.png);mask-image:url(img/icons/passport.png)></i>", "Pasaporte", "Requisitos y turnos", "#/tramites/pasaporte"], ["<i class=ic style=-webkit-mask-image:url(img/icons/bank-cards.png);mask-image:url(img/icons/bank-cards.png)></i>", "Pagar tasas", "Inmueble, comercio y auto", "#/tramites/tasas-municipales"], ["<i class=ic style=-webkit-mask-image:url(img/icons/megaphone.png);mask-image:url(img/icons/megaphone.png)></i>", "Reclamos", "Baches, luces, residuos", "#/reclamos"],
+     ["<i class=ic style=-webkit-mask-image:url(img/icons/car.png);mask-image:url(img/icons/car.png)></i>", "Licencia de conducir", "Original y renovación", "#/tramites/licencia-de-conducir"], ["<i class=ic style=-webkit-mask-image:url(img/icons/marker.png);mask-image:url(img/icons/marker.png)></i>", "Guía comercial", "Comercios en el mapa", "#/comercios"], ["<i class=ic style=-webkit-mask-image:url(img/icons/shop.png);mask-image:url(img/icons/shop.png)></i>", "Registrá tu comercio", "Aparecé en el mapa", "#/comercios?alta=1"], ["<i class=ic style=-webkit-mask-image:url(img/icons/opened-folder.png);mask-image:url(img/icons/opened-folder.png)></i>", "Todos los trámites", "Guía completa", "#/tramites"]]
     .map(q => `<a class="qcard" href="${q[3]}"><div class="qcard__ic">${q[0]}</div><div><b>${q[1]}</b><small>${q[2]}</small></div></a>`).join("")}
 </div></section>
 
@@ -190,7 +190,7 @@ const eventCard = e => { const d = new Date(e.fecha + "T12:00:00"); return `<div
 /* Listado de trámites */
 pages.tramites = (q) => {
   let filtro = q.cat || "todos", texto = "";
-  main.innerHTML = phead("Guía de trámites", "Toda la información para hacer tus trámites municipales: requisitos, costos, horarios y turnos.", [["Trámites"]], "🗂️") + `
+  main.innerHTML = phead("Guía de trámites", "Toda la información para hacer tus trámites municipales: requisitos, costos, horarios y turnos.", [["Trámites"]], "<i class=ic style=-webkit-mask-image:url(img/icons/opened-folder.png);mask-image:url(img/icons/opened-folder.png)></i>") + `
   <section class="section" style="padding-top:2.5rem"><div class="wrap">
     <div class="toolbar"><input class="input" id="tq" type="search" placeholder="Filtrar trámites…" aria-label="Filtrar trámites">
       <div class="chips" id="tchips">${[["todos", "Todos"], ...CATEGORIAS.map(c => [c.id, c.icon + " " + c.nombre])].map(([id, n]) => `<button class="chip ${id === filtro ? "on" : ""}" data-c="${id}">${n}</button>`).join("")}</div></div>
@@ -198,7 +198,7 @@ pages.tramites = (q) => {
   </div></section>`;
   const draw = () => {
     const l = TRAMITES.filter(t => (filtro === "todos" || t.cat === filtro) && norm(t.titulo + t.resumen).includes(norm(texto)));
-    $("#tlist").innerHTML = l.length ? l.map(tcard).join("") : `<div class="empty" style="grid-column:1/-1"><b>🔎</b>No hay trámites que coincidan.</div>`;
+    $("#tlist").innerHTML = l.length ? l.map(tcard).join("") : `<div class="empty" style="grid-column:1/-1"><b><i class=ic style=-webkit-mask-image:url(img/icons/search.png);mask-image:url(img/icons/search.png)></i></b>No hay trámites que coincidan.</div>`;
   };
   $("#tq").addEventListener("input", e => { texto = e.target.value; draw(); });
   $("#tchips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; filtro = b.dataset.c; $$(".chip", $("#tchips")).forEach(x => x.classList.toggle("on", x === b)); draw(); });
@@ -219,42 +219,42 @@ pages.tramite = (q, slug) => {
     <div>
       ${full ? `<div class="tabs" role="tablist">${sections.map(([id, n], i) => `<button class="tab" role="tab" aria-selected="${i === 0}" data-go="${id}">${n}</button>`).join("")}</div>
 
-      <article class="panel anchor" id="s-que"><h2><i>ℹ️</i>¿Qué es?</h2><p>${t.que}</p>
-        <div class="tcard__meta">${t.turno ? '<span class="pill pill--sun">📅 Requiere turno</span>' : ""}${t.online ? '<span class="pill pill--ok">💻 Se inicia online</span>' : '<span class="pill">🏛️ Presencial</span>'}<span class="pill">⏱️ ${t.costos[0][1]}</span></div></article>
+      <article class="panel anchor" id="s-que"><h2><i><i class=ic style=-webkit-mask-image:url(img/icons/info.png);mask-image:url(img/icons/info.png)></i></i>¿Qué es?</h2><p>${t.que}</p>
+        <div class="tcard__meta">${t.turno ? '<span class="pill pill--sun"><i class=ic style=-webkit-mask-image:url(img/icons/calendar.png);mask-image:url(img/icons/calendar.png)></i> Requiere turno</span>' : ""}${t.online ? '<span class="pill pill--ok"><i class=ic style=-webkit-mask-image:url(img/icons/laptop.png);mask-image:url(img/icons/laptop.png)></i> Se inicia online</span>' : '<span class="pill"><i class=ic style=-webkit-mask-image:url(img/icons/city-hall.png);mask-image:url(img/icons/city-hall.png)></i> Presencial</span>'}<span class="pill"><i class=ic style=-webkit-mask-image:url(img/icons/time.png);mask-image:url(img/icons/time.png)></i> ${t.costos[0][1]}</span></div></article>
 
-      <article class="panel anchor" id="s-requisitos"><h2><i>📋</i>Requisitos</h2>
+      <article class="panel anchor" id="s-requisitos"><h2><i><i class=ic style=-webkit-mask-image:url(img/icons/checklist.png);mask-image:url(img/icons/checklist.png)></i></i>Requisitos</h2>
         <p style="color:var(--gris);margin:0">Marcá lo que ya tenés listo. Se guarda en este dispositivo.</p>
         <div class="progress"><div id="prog"></div></div><small id="progTxt" style="font-weight:800;color:var(--violeta)"></small>
         ${reqHtml}
-        <div style="display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap"><button class="btn btn--ghost btn--sm" id="printReq">🖨️ Imprimir requisitos</button><button class="btn btn--ghost btn--sm" id="resetReq">↺ Reiniciar lista</button></div></article>
+        <div style="display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap"><button class="btn btn--ghost btn--sm" id="printReq"><i class=ic style=-webkit-mask-image:url(img/icons/print.png);mask-image:url(img/icons/print.png)></i> Imprimir requisitos</button><button class="btn btn--ghost btn--sm" id="resetReq">↺ Reiniciar lista</button></div></article>
 
-      <article class="panel anchor" id="s-costos"><h2><i>💲</i>Costos</h2>
+      <article class="panel anchor" id="s-costos"><h2><i><i class=ic style=-webkit-mask-image:url(img/icons/money.png);mask-image:url(img/icons/money.png)></i></i>Costos</h2>
         <table class="prices"><thead><tr><th>Modalidad</th><th>Plazo de entrega</th><th>Valor</th></tr></thead>
         <tbody>${t.costos.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td><b>${c[2]}</b></td></tr>`).join("")}</tbody></table>
-        <div class="note"><span>⚠️</span><div>${t.costosNota || "Valores de referencia para la demostración. Consultá el monto vigente antes de asistir."}</div></div></article>
+        <div class="note"><span><i class=ic style=-webkit-mask-image:url(img/icons/error.png);mask-image:url(img/icons/error.png)></i></span><div>${t.costosNota || "Valores de referencia para la demostración. Consultá el monto vigente antes de asistir."}</div></div></article>
 
-      <article class="panel anchor" id="s-pasos"><h2><i>🧭</i>Paso a paso</h2><ol class="steps">${t.pasos.map(p => `<li><div><b>${p[0]}</b><p>${p[1]}</p></div></li>`).join("")}</ol></article>
+      <article class="panel anchor" id="s-pasos"><h2><i><i class=ic style=-webkit-mask-image:url(img/icons/route.png);mask-image:url(img/icons/route.png)></i></i>Paso a paso</h2><ol class="steps">${t.pasos.map(p => `<li><div><b>${p[0]}</b><p>${p[1]}</p></div></li>`).join("")}</ol></article>
 
-      <article class="panel anchor" id="s-donde"><h2><i>📍</i>Dónde y cuándo</h2>
+      <article class="panel anchor" id="s-donde"><h2><i><i class=ic style=-webkit-mask-image:url(img/icons/marker.png);mask-image:url(img/icons/marker.png)></i></i>Dónde y cuándo</h2>
         <div class="where">
-          <div class="kv"><i>🏛️</i><div><small>Lugar</small><b>${t.donde.lugar}</b></div></div>
-          <div class="kv"><i>📍</i><div><small>Dirección</small><b>${t.donde.dir}</b></div></div>
-          <div class="kv"><i>🕗</i><div><small>Horario</small><b>${t.donde.horario}</b></div></div>
-          <div class="kv"><i>☎</i><div><small>Teléfono</small><b>${t.donde.tel}</b> <span class="demo">ejemplo</span></div></div>
+          <div class="kv"><i><i class=ic style=-webkit-mask-image:url(img/icons/city-hall.png);mask-image:url(img/icons/city-hall.png)></i></i><div><small>Lugar</small><b>${t.donde.lugar}</b></div></div>
+          <div class="kv"><i><i class=ic style=-webkit-mask-image:url(img/icons/marker.png);mask-image:url(img/icons/marker.png)></i></i><div><small>Dirección</small><b>${t.donde.dir}</b></div></div>
+          <div class="kv"><i><i class=ic style=-webkit-mask-image:url(img/icons/clock.png);mask-image:url(img/icons/clock.png)></i></i><div><small>Horario</small><b>${t.donde.horario}</b></div></div>
+          <div class="kv"><i><i class=ic style=-webkit-mask-image:url(img/icons/phone.png);mask-image:url(img/icons/phone.png)></i></i><div><small>Teléfono</small><b>${t.donde.tel}</b> <span class="demo">ejemplo</span></div></div>
           <div class="where__map" id="whereMap"></div>
         </div>
-        <a class="btn btn--ghost btn--sm" style="margin-top:1rem" target="_blank" rel="noopener" href="${gmapsDir(PALACIO.lat, PALACIO.lng)}">🧭 Cómo llegar con Google Maps</a></article>
+        <a class="btn btn--ghost btn--sm" style="margin-top:1rem" target="_blank" rel="noopener" href="${gmapsDir(PALACIO.lat, PALACIO.lng)}"><i class=ic style=-webkit-mask-image:url(img/icons/route.png);mask-image:url(img/icons/route.png)></i> Cómo llegar con Google Maps</a></article>
 
-      <article class="panel anchor" id="s-faq"><h2><i>❓</i>Preguntas frecuentes</h2>${t.faq.map((f, i) => `<details class="acc" ${i === 0 ? "open" : ""}><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join("")}</article>`
-      : `<article class="panel"><h2><i>ℹ️</i>Información del trámite</h2><p>${t.resumen}</p>
-         <div class="note note--info"><span>🛠️</span><div>Esta ficha está lista para completarse con los requisitos, costos y horarios oficiales. En el prototipo se muestra el modelo completo en <a href="#/tramites/pasaporte">Pasaporte</a>.</div></div></article>`}
+      <article class="panel anchor" id="s-faq"><h2><i><i class=ic style=-webkit-mask-image:url(img/icons/help.png);mask-image:url(img/icons/help.png)></i></i>Preguntas frecuentes</h2>${t.faq.map((f, i) => `<details class="acc" ${i === 0 ? "open" : ""}><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join("")}</article>`
+      : `<article class="panel"><h2><i><i class=ic style=-webkit-mask-image:url(img/icons/info.png);mask-image:url(img/icons/info.png)></i></i>Información del trámite</h2><p>${t.resumen}</p>
+         <div class="note note--info"><span><i class=ic style=-webkit-mask-image:url(img/icons/maintenance.png);mask-image:url(img/icons/maintenance.png)></i></span><div>Esta ficha está lista para completarse con los requisitos, costos y horarios oficiales. En el prototipo se muestra el modelo completo en <a href="#/tramites/pasaporte">Pasaporte</a>.</div></div></article>`}
     </div>
 
     <aside class="aside">
       <div class="cta-box">
         <h3>${t.turno ? "Sacá tu turno" : t.online ? "Iniciá el trámite online" : "Consultá este trámite"}</h3>
         <p>${t.turno ? "Elegí día y horario en menos de 2 minutos. Te enviamos el comprobante." : "Resolvelo desde tu casa, sin filas."}</p>
-        ${t.turno ? `<a class="btn btn--sun btn--block" href="#/turnos?tramite=${t.slug}">📅 Sacar turno</a>` : `<button class="btn btn--sun btn--block" id="onlineBtn">💻 Iniciar online</button>`}
+        ${t.turno ? `<a class="btn btn--sun btn--block" href="#/turnos?tramite=${t.slug}"><i class=ic style=-webkit-mask-image:url(img/icons/calendar.png);mask-image:url(img/icons/calendar.png)></i> Sacar turno</a>` : `<button class="btn btn--sun btn--block" id="onlineBtn"><i class=ic style=-webkit-mask-image:url(img/icons/laptop.png);mask-image:url(img/icons/laptop.png)></i> Iniciar online</button>`}
         ${t.turno ? `<a class="btn btn--white btn--block btn--sm" style="margin-top:.5rem" href="#/turnos?ver=mis">Ver / cancelar mis turnos</a>` : ""}
       </div>
       <div class="card card__pad">
@@ -265,7 +265,7 @@ pages.tramite = (q, slug) => {
         </div>
       </div>
       ${otros.length ? `<div class="card card__pad side-list"><h3 style="font-size:1rem">Trámites relacionados</h3>${otros.map(o => `<a href="#/tramites/${o.slug}"><span>${o.icon}</span>${o.titulo}</a>`).join("")}</div>` : ""}
-      <div class="card card__pad"><h3 style="font-size:1rem">¿Necesitás ayuda?</h3><p style="color:var(--gris);font-size:.9rem">Escribinos o consultá al asistente virtual.</p><button class="btn btn--primary btn--sm" id="askBot">💬 Abrir asistente</button></div>
+      <div class="card card__pad"><h3 style="font-size:1rem">¿Necesitás ayuda?</h3><p style="color:var(--gris);font-size:.9rem">Escribinos o consultá al asistente virtual.</p><button class="btn btn--primary btn--sm" id="askBot"><i class=ic style=-webkit-mask-image:url(img/icons/speech-bubble.png);mask-image:url(img/icons/speech-bubble.png)></i> Abrir asistente</button></div>
     </aside>
   </div>`;
 
@@ -283,14 +283,14 @@ pages.tramite = (q, slug) => {
 
   // Checklist de requisitos
   const total = $$(".checklist li").length;
-  const upd = () => { const d = $$(".checklist li.done").length; $("#prog").style.width = (d / total * 100) + "%"; $("#progTxt").textContent = d === total ? "🎉 ¡Tenés todo listo para tu turno!" : `${d} de ${total} requisitos listos`; };
+  const upd = () => { const d = $$(".checklist li.done").length; $("#prog").style.width = (d / total * 100) + "%"; $("#progTxt").innerHTML = d === total ? "<i class=ic style=-webkit-mask-image:url(img/icons/checked.png);mask-image:url(img/icons/checked.png)></i> ¡Tenés todo listo para tu turno!" : `${d} de ${total} requisitos listos`; };
   const toggle = li => { li.classList.toggle("done"); li.setAttribute("aria-checked", li.classList.contains("done")); const c = store.get("chk:" + slug, {}); c[li.dataset.k] = li.classList.contains("done"); store.set("chk:" + slug, c); upd(); };
   $$(".checklist li").forEach(li => { li.addEventListener("click", () => toggle(li)); li.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(li); } }); });
   $("#resetReq").addEventListener("click", () => { store.set("chk:" + slug, {}); $$(".checklist li").forEach(l => l.classList.remove("done")); upd(); });
   $("#printReq").addEventListener("click", () => window.print());
   upd();
   const m = makeMap($("#whereMap"), { center: [PALACIO.lat, PALACIO.lng], zoom: 16 });
-  if (m) L.marker([PALACIO.lat, PALACIO.lng], { icon: pinIcon("🏛️") }).addTo(m).bindPopup(`<b>${t.donde.lugar}</b>`).openPopup();
+  if (m) L.marker([PALACIO.lat, PALACIO.lng], { icon: pinIcon("<i class=ic style=-webkit-mask-image:url(img/icons/city-hall.png);mask-image:url(img/icons/city-hall.png)></i>") }).addTo(m).bindPopup(`<b>${t.donde.lugar}</b>`).openPopup();
 };
 
 /* ---------- Turnos ---------- */
@@ -305,9 +305,9 @@ pages.turnos = (q) => {
   const conTurno = TRAMITES.filter(t => t.turno);
   const st = { step: q.ver === "mis" ? 0 : 1, tramite: q.tramite || "", fecha: "", hora: "", datos: {}, mes: new Date() };
   st.mes.setDate(1);
-  main.innerHTML = phead("Turnos online", "Sacá tu turno para hacer trámites en el municipio. Rápido, simple y sin filas.", [["Turnos"]], "📅") + `
+  main.innerHTML = phead("Turnos online", "Sacá tu turno para hacer trámites en el municipio. Rápido, simple y sin filas.", [["Turnos"]], "<i class=ic style=-webkit-mask-image:url(img/icons/calendar.png);mask-image:url(img/icons/calendar.png)></i>") + `
   <section class="section" style="padding-top:2.5rem"><div class="wrap" style="max-width:980px">
-    <div class="chips" style="margin-bottom:1.2rem"><button class="chip" data-v="nuevo">➕ Nuevo turno</button><button class="chip" data-v="mis">🗂️ Mis turnos</button></div>
+    <div class="chips" style="margin-bottom:1.2rem"><button class="chip" data-v="nuevo"><i class=ic style=-webkit-mask-image:url(img/icons/plus-math.png);mask-image:url(img/icons/plus-math.png)></i> Nuevo turno</button><button class="chip" data-v="mis"><i class=ic style=-webkit-mask-image:url(img/icons/opened-folder.png);mask-image:url(img/icons/opened-folder.png)></i> Mis turnos</button></div>
     <div id="tz"></div>
   </div></section>`;
   const tz = $("#tz");
@@ -334,7 +334,7 @@ pages.turnos = (q) => {
       body = `<h2>Elegí fecha y horario</h2><p style="color:var(--gris)">Trámite: <b>${tramite(st.tramite).titulo}</b> · Centro de atención municipal</p>
         <div class="dt-wrap"><div><div class="cal__nav"><button class="icon-btn" id="mPrev" aria-label="Mes anterior">‹</button><b>${cap(st.mes.toLocaleDateString("es-AR", { month: "long", year: "numeric" }))}</b><button class="icon-btn" id="mNext" aria-label="Mes siguiente">›</button></div>
         <div class="cal">${["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"].map(d => `<div class="cal__h">${d}</div>`).join("")}${cells}</div></div>
-        <div>${st.fecha ? `<h3>${fmtFecha(st.fecha, { weekday: "long", day: "numeric", month: "long" })}</h3><p style="color:var(--gris);font-size:.9rem">${libres} horarios disponibles</p><div class="slots">${HORARIOS.map(h => `<button class="slot ${st.hora === h ? "on" : ""}" data-h="${h}" ${ocupado(st.fecha, h) ? "disabled" : ""}>${h}</button>`).join("")}</div>` : `<div class="empty"><b>👈</b>Elegí un día disponible en el calendario.</div>`}</div></div>`;
+        <div>${st.fecha ? `<h3>${fmtFecha(st.fecha, { weekday: "long", day: "numeric", month: "long" })}</h3><p style="color:var(--gris);font-size:.9rem">${libres} horarios disponibles</p><div class="slots">${HORARIOS.map(h => `<button class="slot ${st.hora === h ? "on" : ""}" data-h="${h}" ${ocupado(st.fecha, h) ? "disabled" : ""}>${h}</button>`).join("")}</div>` : `<div class="empty"><b><i class=ic style=-webkit-mask-image:url(img/icons/calendar.png);mask-image:url(img/icons/calendar.png)></i></b>Elegí un día disponible en el calendario.</div>`}</div></div>`;
       canNext = st.fecha && st.hora;
     } else if (st.step === 3) {
       const d = st.datos;
@@ -352,8 +352,8 @@ pages.turnos = (q) => {
         <div class="ticket"><small style="font-weight:800;color:var(--gris)">CÓDIGO DE TURNO</small><div class="ticket__code">${t.codigo}</div>
         <dl><dt>Trámite</dt><dd>${tramite(t.tramite).titulo}</dd><dt>Fecha</dt><dd>${fmtFecha(t.fecha, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</dd><dt>Hora</dt><dd>${t.hora} hs</dd><dt>Lugar</dt><dd>${(tramite(t.tramite).donde || PALACIO).lugar || PALACIO.nombre}</dd><dt>Titular</dt><dd>${esc(t.nombre)} · DNI ${esc(t.dni)}</dd></dl></div>
         <div style="display:flex;gap:.5rem;justify-content:center;margin-top:1.4rem;flex-wrap:wrap">
-          <a class="btn btn--primary" target="_blank" rel="noopener" href="${calLink(t)}">📆 Agendar en Google Calendar</a>
-          <button class="btn btn--ghost" onclick="window.print()">🖨️ Imprimir</button>
+          <a class="btn btn--primary" target="_blank" rel="noopener" href="${calLink(t)}"><i class=ic style=-webkit-mask-image:url(img/icons/calendar-plus.png);mask-image:url(img/icons/calendar-plus.png)></i> Agendar en Google Calendar</a>
+          <button class="btn btn--ghost" onclick="window.print()"><i class=ic style=-webkit-mask-image:url(img/icons/print.png);mask-image:url(img/icons/print.png)></i> Imprimir</button>
           <a class="btn btn--ghost" href="#/tramites/${t.tramite}">Ver requisitos</a></div>`;
     }
     tz.innerHTML = `<div class="wizard">${stepsBar()}<div class="wbody">${body}</div>${st.step < 4 ? `<div class="wfoot"><button class="btn btn--ghost" id="wBack" ${st.step === 1 ? "disabled" : ""}>← Volver</button><button class="btn btn--primary" id="wNext" ${canNext ? "" : "disabled"}>${st.step === 3 ? "Confirmar turno" : "Continuar →"}</button></div>` : ""}</div>`;
@@ -383,8 +383,8 @@ pages.turnos = (q) => {
       <form id="fMis" style="display:flex;gap:.6rem;max-width:460px"><input class="input" name="dni" required inputmode="numeric" placeholder="DNI sin puntos"><button class="btn btn--primary">Buscar</button></form><div id="misList" style="margin-top:1.4rem"></div></div>`;
     const show = dni => {
       const l = store.get("turnos", []).filter(t => t.dni === dni);
-      $("#misList").innerHTML = l.length ? l.map(t => `<div class="myturn"><div><b>${tramite(t.tramite).icon} ${tramite(t.tramite).titulo}</b><br><small style="color:var(--gris)">${fmtFecha(t.fecha, { weekday: "long", day: "numeric", month: "long" })} · ${t.hora} hs · Código ${t.codigo}</small></div><div style="display:flex;gap:.4rem"><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="${calLink(t)}">📆 Agendar</a><button class="btn btn--sm" style="background:#FBE5E3;color:var(--rojo)" data-cancel="${t.codigo}">Cancelar</button></div></div>`).join("")
-        : `<div class="empty"><b>🗂️</b>No encontramos turnos para ese DNI.<br><a href="#/turnos">Sacar un turno nuevo</a></div>`;
+      $("#misList").innerHTML = l.length ? l.map(t => `<div class="myturn"><div><b>${tramite(t.tramite).icon} ${tramite(t.tramite).titulo}</b><br><small style="color:var(--gris)">${fmtFecha(t.fecha, { weekday: "long", day: "numeric", month: "long" })} · ${t.hora} hs · Código ${t.codigo}</small></div><div style="display:flex;gap:.4rem"><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="${calLink(t)}"><i class=ic style=-webkit-mask-image:url(img/icons/calendar-plus.png);mask-image:url(img/icons/calendar-plus.png)></i> Agendar</a><button class="btn btn--sm" style="background:#FBE5E3;color:var(--rojo)" data-cancel="${t.codigo}">Cancelar</button></div></div>`).join("")
+        : `<div class="empty"><b><i class=ic style=-webkit-mask-image:url(img/icons/opened-folder.png);mask-image:url(img/icons/opened-folder.png)></i></b>No encontramos turnos para ese DNI.<br><a href="#/turnos">Sacar un turno nuevo</a></div>`;
       $$("[data-cancel]").forEach(b => b.addEventListener("click", () => { if (!confirm("¿Cancelar este turno?")) return; store.set("turnos", store.get("turnos", []).filter(t => t.codigo !== b.dataset.cancel)); toast("Turno cancelado. ¡Gracias por avisar!"); show(dni); }));
     };
     $("#fMis").addEventListener("submit", e => { e.preventDefault(); show(e.target.dni.value.trim()); });
@@ -401,13 +401,13 @@ function calLink(t) {
 /* ---------- Guía comercial ---------- */
 pages.comercios = (q) => {
   let rubro = q.rubro || "Todos", texto = "", sel = q.id || null;
-  main.innerHTML = phead("Guía comercial de Pilar", "Encontrá comercios y servicios de la ciudad en el mapa y llegá con Google Maps. ¿Tenés un comercio? Registralo gratis.", [["Comercios"]], "📍") + `
+  main.innerHTML = phead("Guía comercial de Pilar", "Encontrá comercios y servicios de la ciudad en el mapa y llegá con Google Maps. ¿Tenés un comercio? Registralo gratis.", [["Comercios"]], "<i class=ic style=-webkit-mask-image:url(img/icons/marker.png);mask-image:url(img/icons/marker.png)></i>") + `
   <section class="section" style="padding-top:1.5rem"><div class="wrap">
     <div class="toolbar" style="justify-content:space-between"><div class="chips" id="rchips">${["Todos", ...RUBROS.map(r => r.id)].map(r => `<button class="chip ${r === rubro ? "on" : ""}" data-r="${r}">${r === "Todos" ? "Todos" : rubroIcon(r) + " " + r}</button>`).join("")}</div>
-      <button class="btn btn--sun" id="altaBtn">➕ Registrar mi comercio</button></div>
+      <button class="btn btn--sun" id="altaBtn"><i class=ic style=-webkit-mask-image:url(img/icons/plus-math.png);mask-image:url(img/icons/plus-math.png)></i> Registrar mi comercio</button></div>
     <div class="biz-layout">
       <div class="biz-list"><div class="biz-list__head"><input class="input" id="bq" type="search" placeholder="Buscar por nombre, rubro o dirección…"><small id="bcount" style="color:var(--gris);font-weight:700"></small></div><div class="biz-list__items" id="blist"></div></div>
-      <div class="biz-map"><div id="bizMap"></div><div class="map-legend">🟣 Comercio · 🟡 Recién registrado</div></div>
+      <div class="biz-map"><div id="bizMap"></div><div class="map-legend"><i class=dot></i> Comercio <i class="dot dot--new"></i> Recién registrado</div></div>
     </div>
   </div></section>`;
   const m = makeMap($("#bizMap"), { zoom: 15, scrollWheelZoom: true });
@@ -415,14 +415,14 @@ pages.comercios = (q) => {
   const nuevos = new Set(store.get("comercios", []).map(c => c.id));
 
   const card = c => `<div class="biz ${sel === c.id ? "on" : ""}" data-id="${c.id}"><div class="biz__ic">${rubroIcon(c.rubro)}</div><div style="min-width:0">
-    <h3>${esc(c.nombre)} ${nuevos.has(c.id) ? '<span class="pill pill--sun">Nuevo</span>' : ""}</h3><p>${esc(c.rubro)} · ${esc(c.dir)}</p>${c.horario ? `<p>🕗 ${esc(c.horario)}</p>` : ""}
-    <div class="biz__acts"><a class="btn btn--primary btn--sm" target="_blank" rel="noopener" href="${esc(c.mapsUrl || gmapsDir(c.lat, c.lng))}">🧭 Cómo llegar</a>${c.tel ? `<a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://wa.me/549${esc(c.tel.replace(/\D/g, ""))}">WhatsApp</a>` : ""}</div></div></div>`;
-  const popup = c => `<div class="pop"><h4>${rubroIcon(c.rubro)} ${esc(c.nombre)}</h4><p>${esc(c.desc || c.rubro)}<br>📍 ${esc(c.dir)}</p><a class="btn btn--primary btn--sm" target="_blank" rel="noopener" href="${esc(c.mapsUrl || gmapsDir(c.lat, c.lng))}">Cómo llegar en Google Maps</a></div>`;
+    <h3>${esc(c.nombre)} ${nuevos.has(c.id) ? '<span class="pill pill--sun">Nuevo</span>' : ""}</h3><p>${esc(c.rubro)} · ${esc(c.dir)}</p>${c.horario ? `<p><i class=ic style=-webkit-mask-image:url(img/icons/clock.png);mask-image:url(img/icons/clock.png)></i> ${esc(c.horario)}</p>` : ""}
+    <div class="biz__acts"><a class="btn btn--primary btn--sm" target="_blank" rel="noopener" href="${esc(c.mapsUrl || gmapsDir(c.lat, c.lng))}"><i class=ic style=-webkit-mask-image:url(img/icons/route.png);mask-image:url(img/icons/route.png)></i> Cómo llegar</a>${c.tel ? `<a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://wa.me/549${esc(c.tel.replace(/\D/g, ""))}">WhatsApp</a>` : ""}</div></div></div>`;
+  const popup = c => `<div class="pop"><h4>${rubroIcon(c.rubro)} ${esc(c.nombre)}</h4><p>${esc(c.desc || c.rubro)}<br><i class=ic style=-webkit-mask-image:url(img/icons/marker.png);mask-image:url(img/icons/marker.png)></i> ${esc(c.dir)}</p><a class="btn btn--primary btn--sm" target="_blank" rel="noopener" href="${esc(c.mapsUrl || gmapsDir(c.lat, c.lng))}">Cómo llegar en Google Maps</a></div>`;
 
   function draw(fit) {
     const l = getComercios().filter(c => (rubro === "Todos" || c.rubro === rubro) && norm(c.nombre + c.rubro + c.dir + (c.desc || "")).includes(norm(texto)));
     $("#bcount").textContent = `${l.length} ${l.length === 1 ? "comercio" : "comercios"}`;
-    $("#blist").innerHTML = l.length ? l.map(card).join("") : `<div class="empty"><b>🏪</b>No hay comercios con ese filtro.</div>`;
+    $("#blist").innerHTML = l.length ? l.map(card).join("") : `<div class="empty"><b><i class=ic style=-webkit-mask-image:url(img/icons/shop.png);mask-image:url(img/icons/shop.png)></i></b>No hay comercios con ese filtro.</div>`;
     if (layer) {
       layer.clearLayers();
       l.forEach(c => { markers[c.id] = L.marker([c.lat, c.lng], { icon: pinIcon(rubroIcon(c.rubro), sel === c.id ? "pin--sel" : nuevos.has(c.id) ? "pin--new" : "") }).addTo(layer).bindPopup(popup(c)).on("click", () => select(c.id, false)); });
@@ -456,7 +456,7 @@ function altaComercio(onDone) {
   const draw = () => {
     const d = st.data;
     openModal(`<div class="stepper"><div class="on"></div><div class="${st.paso > 1 ? "on" : ""}"></div><div class="${st.paso > 2 ? "on" : ""}"></div></div>
-    ${st.paso === 1 ? `<h2>🏪 Registrá tu comercio</h2><p style="color:var(--gris)">Paso 1 de 3 · Datos del comercio</p>
+    ${st.paso === 1 ? `<h2><i class=ic style=-webkit-mask-image:url(img/icons/shop.png);mask-image:url(img/icons/shop.png)></i> Registrá tu comercio</h2><p style="color:var(--gris)">Paso 1 de 3 · Datos del comercio</p>
       <form class="form" id="fa" novalidate>
         <div class="field"><label>Nombre del comercio *</label><input class="input" name="nombre" required value="${esc(d.nombre || "")}"><span class="err">Campo obligatorio</span></div>
         <div class="row"><div class="field"><label>Rubro *</label><select class="input select" name="rubro" required>${RUBROS.map(r => `<option ${d.rubro === r.id ? "selected" : ""}>${r.id}</option>`).join("")}</select></div>
@@ -466,16 +466,16 @@ function altaComercio(onDone) {
         <div class="field"><label>Descripción breve</label><textarea class="input" name="desc" rows="2" maxlength="160">${esc(d.desc || "")}</textarea></div>
       </form>
       <div style="display:flex;justify-content:flex-end;margin-top:1rem"><button class="btn btn--primary" id="aNext">Continuar → Ubicación</button></div>`
-    : st.paso === 2 ? `<h2>📍 ¿Dónde está tu comercio?</h2><p style="color:var(--gris)">Paso 2 de 3 · Tocá el mapa para marcar la ubicación, usá tu ubicación actual o pegá un enlace de Google Maps.</p>
-      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem"><button class="btn btn--ghost btn--sm" id="geo">📡 Usar mi ubicación</button>
+    : st.paso === 2 ? `<h2><i class=ic style=-webkit-mask-image:url(img/icons/marker.png);mask-image:url(img/icons/marker.png)></i> ¿Dónde está tu comercio?</h2><p style="color:var(--gris)">Paso 2 de 3 · Tocá el mapa para marcar la ubicación, usá tu ubicación actual o pegá un enlace de Google Maps.</p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem"><button class="btn btn--ghost btn--sm" id="geo"><i class=ic style=-webkit-mask-image:url(img/icons/define-location.png);mask-image:url(img/icons/define-location.png)></i> Usar mi ubicación</button>
         <input class="input" id="gl" placeholder="Pegá un enlace de Google Maps o coordenadas (-31.67, -63.87)" style="flex:1;min-width:220px;padding:.45rem .8rem"><button class="btn btn--ghost btn--sm" id="glBtn">Ubicar</button></div>
       <div class="pickmap" id="pick"></div><div class="pickinfo" id="pinfo">${st.pos ? "" : "Todavía no marcaste la ubicación."}</div>
       <div style="display:flex;justify-content:space-between;margin-top:1rem"><button class="btn btn--ghost" id="aBack">← Volver</button><button class="btn btn--primary" id="aNext" ${st.pos ? "" : "disabled"}>Continuar →</button></div>`
-    : `<h2>✅ Revisá y publicá</h2><p style="color:var(--gris)">Paso 3 de 3</p>
+    : `<h2><i class=ic style=-webkit-mask-image:url(img/icons/checked.png);mask-image:url(img/icons/checked.png)></i> Revisá y publicá</h2><p style="color:var(--gris)">Paso 3 de 3</p>
       <div class="card card__pad" style="display:flex;gap:1rem;align-items:flex-start"><div class="biz__ic" style="width:56px;height:56px;border-radius:14px;background:var(--lila);display:grid;place-items:center;font-size:1.6rem">${rubroIcon(d.rubro)}</div>
-      <div><h3 style="margin:0">${esc(d.nombre)}</h3><p style="margin:.2rem 0;color:var(--gris)">${esc(d.rubro)} · ${esc(d.dir)}</p>${d.horario ? `<p style="margin:0">🕗 ${esc(d.horario)}</p>` : ""}${d.tel ? `<p style="margin:0">📞 ${esc(d.tel)}</p>` : ""}<p style="margin:.3rem 0 0;font-size:.85rem;color:var(--gris)">📍 ${st.pos[0].toFixed(5)}, ${st.pos[1].toFixed(5)}</p></div></div>
+      <div><h3 style="margin:0">${esc(d.nombre)}</h3><p style="margin:.2rem 0;color:var(--gris)">${esc(d.rubro)} · ${esc(d.dir)}</p>${d.horario ? `<p style="margin:0"><i class=ic style=-webkit-mask-image:url(img/icons/clock.png);mask-image:url(img/icons/clock.png)></i> ${esc(d.horario)}</p>` : ""}${d.tel ? `<p style="margin:0"><i class=ic style=-webkit-mask-image:url(img/icons/phone.png);mask-image:url(img/icons/phone.png)></i> ${esc(d.tel)}</p>` : ""}<p style="margin:.3rem 0 0;font-size:.85rem;color:var(--gris)"><i class=ic style=-webkit-mask-image:url(img/icons/marker.png);mask-image:url(img/icons/marker.png)></i> ${st.pos[0].toFixed(5)}, ${st.pos[1].toFixed(5)}</p></div></div>
       <label style="display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem;margin-top:1rem"><input type="checkbox" id="tyc"> Declaro que los datos son correctos y acepto que se publiquen en la Guía Comercial municipal.</label>
-      <div class="note note--info"><span>ℹ️</span><div>En el sistema real, el municipio valida la habilitación antes de publicarlo. En este prototipo se publica al instante y se guarda en este navegador.</div></div>
+      <div class="note note--info"><span><i class=ic style=-webkit-mask-image:url(img/icons/info.png);mask-image:url(img/icons/info.png)></i></span><div>En el sistema real, el municipio valida la habilitación antes de publicarlo. En este prototipo se publica al instante y se guarda en este navegador.</div></div>
       <div style="display:flex;justify-content:space-between;margin-top:1rem"><button class="btn btn--ghost" id="aBack">← Volver</button><button class="btn btn--sun" id="aPub" disabled>Publicar comercio</button></div>`}`);
 
     $("#aBack")?.addEventListener("click", () => { st.paso--; draw(); });
@@ -520,9 +520,9 @@ function altaComercio(onDone) {
 
 /* ---------- Reclamos ---------- */
 pages.reclamos = () => {
-  const tipos = [["💡", "Alumbrado"], ["🕳️", "Baches / calles"], ["🗑️", "Residuos"], ["🌳", "Poda / espacios verdes"], ["🚰", "Agua / cloacas"], ["🐕", "Animales sueltos"], ["🚦", "Tránsito / señalización"], ["💬", "Otro"]];
+  const tipos = [["<i class=ic style=-webkit-mask-image:url(img/icons/light-on.png);mask-image:url(img/icons/light-on.png)></i>", "Alumbrado"], ["<i class=ic style=-webkit-mask-image:url(img/icons/road.png);mask-image:url(img/icons/road.png)></i>", "Baches / calles"], ["<i class=ic style=-webkit-mask-image:url(img/icons/trash.png);mask-image:url(img/icons/trash.png)></i>", "Residuos"], ["<i class=ic style=-webkit-mask-image:url(img/icons/deciduous-tree.png);mask-image:url(img/icons/deciduous-tree.png)></i>", "Poda / espacios verdes"], ["<i class=ic style=-webkit-mask-image:url(img/icons/water-pipe.png);mask-image:url(img/icons/water-pipe.png)></i>", "Agua / cloacas"], ["<i class=ic style=-webkit-mask-image:url(img/icons/dog.png);mask-image:url(img/icons/dog.png)></i>", "Animales sueltos"], ["<i class=ic style=-webkit-mask-image:url(img/icons/traffic-light.png);mask-image:url(img/icons/traffic-light.png)></i>", "Tránsito / señalización"], ["<i class=ic style=-webkit-mask-image:url(img/icons/speech-bubble.png);mask-image:url(img/icons/speech-bubble.png)></i>", "Otro"]];
   let tipo = "", pos = null, mk = null;
-  main.innerHTML = phead("Reclamos y sugerencias", "Contanos qué pasa en tu barrio. Marcá el lugar en el mapa y seguí el estado de tu reclamo.", [["Servicios"], ["Reclamos"]], "📢") + `
+  main.innerHTML = phead("Reclamos y sugerencias", "Contanos qué pasa en tu barrio. Marcá el lugar en el mapa y seguí el estado de tu reclamo.", [["Servicios"], ["Reclamos"]], "<i class=ic style=-webkit-mask-image:url(img/icons/megaphone.png);mask-image:url(img/icons/megaphone.png)></i>") + `
   <div class="wrap layout"><div class="panel">
     <h2><i>1</i>¿Qué tipo de reclamo es?</h2><div class="optgrid" id="rtipos">${tipos.map(t => `<button class="opt" data-t="${t[1]}"><span>${t[0]}</span><b>${t[1]}</b></button>`).join("")}</div>
     <h2 style="margin-top:2rem"><i>2</i>¿Dónde?</h2><p style="color:var(--gris);margin-top:-.4rem">Tocá el mapa para marcar el lugar exacto.</p><div class="pickmap" id="rmap"></div><div class="pickinfo" id="rinfo"></div>
@@ -536,10 +536,10 @@ pages.reclamos = () => {
     <aside class="aside"><div class="card card__pad"><h3>Seguí tu reclamo</h3><form id="rseg" style="display:flex;gap:.5rem"><input class="input" name="n" placeholder="N° de reclamo"><button class="btn btn--primary btn--sm">Ver</button></form><div id="rsegOut" style="margin-top:1rem"></div></div>
     <div class="card card__pad side-list"><h3 style="font-size:1rem">Mis reclamos</h3><div id="rmis"></div></div></aside></div>`;
   const m = makeMap($("#rmap"), { zoom: 15, scrollWheelZoom: true });
-  if (m) m.on("click", e => { pos = e.latlng; if (mk) mk.setLatLng(pos); else mk = L.marker(pos, { icon: pinIcon("📢", "pin--new") }).addTo(m); $("#rinfo").textContent = `✓ Lugar marcado (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})`; });
+  if (m) m.on("click", e => { pos = e.latlng; if (mk) mk.setLatLng(pos); else mk = L.marker(pos, { icon: pinIcon("<i class=ic style=-webkit-mask-image:url(img/icons/megaphone.png);mask-image:url(img/icons/megaphone.png)></i>", "pin--new") }).addTo(m); $("#rinfo").textContent = `✓ Lugar marcado (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})`; });
   $("#rtipos").addEventListener("click", e => { const b = e.target.closest(".opt"); if (!b) return; tipo = b.dataset.t; $$(".opt", $("#rtipos")).forEach(x => x.classList.toggle("on", x === b)); });
   const estados = ["Recibido", "Asignado a cuadrilla", "En proceso", "Resuelto"];
-  const showMis = () => { const l = store.get("reclamos", []); $("#rmis").innerHTML = l.length ? l.slice().reverse().map(r => `<a href="#" data-n="${r.n}"><span>📄</span>${r.n} · ${r.tipo}</a>`).join("") : '<p style="color:var(--gris);font-size:.9rem;margin:0">Todavía no enviaste reclamos.</p>'; $$("[data-n]", $("#rmis")).forEach(a => a.addEventListener("click", e => { e.preventDefault(); seguir(a.dataset.n); })); };
+  const showMis = () => { const l = store.get("reclamos", []); $("#rmis").innerHTML = l.length ? l.slice().reverse().map(r => `<a href="#" data-n="${r.n}"><span><i class=ic style=-webkit-mask-image:url(img/icons/document.png);mask-image:url(img/icons/document.png)></i></span>${r.n} · ${r.tipo}</a>`).join("") : '<p style="color:var(--gris);font-size:.9rem;margin:0">Todavía no enviaste reclamos.</p>'; $$("[data-n]", $("#rmis")).forEach(a => a.addEventListener("click", e => { e.preventDefault(); seguir(a.dataset.n); })); };
   const seguir = n => {
     const r = store.get("reclamos", []).find(x => x.n === n.trim().toUpperCase());
     if (!r) { $("#rsegOut").innerHTML = '<p style="color:var(--rojo);font-weight:700">No encontramos ese número.</p>'; return; }
@@ -563,7 +563,7 @@ pages.reclamos = () => {
 /* ---------- Noticias, agenda, servicios, municipio, contacto ---------- */
 pages.noticias = () => {
   const cats = ["Todas", ...new Set(NOTICIAS.map(n => n.cat))]; let c = "Todas";
-  main.innerHTML = phead("Noticias", "Lo que pasa en Pilar.", [["Noticias"]], "📰") + `<section class="section" style="padding-top:2rem"><div class="wrap"><div class="chips" id="nch" style="margin-bottom:1.5rem">${cats.map(x => `<button class="chip ${x === c ? "on" : ""}" data-c="${x}">${x}</button>`).join("")}</div><div class="grid g3" id="nl"></div></div></section>`;
+  main.innerHTML = phead("Noticias", "Lo que pasa en Pilar.", [["Noticias"]], "<i class=ic style=-webkit-mask-image:url(img/icons/news.png);mask-image:url(img/icons/news.png)></i>") + `<section class="section" style="padding-top:2rem"><div class="wrap"><div class="chips" id="nch" style="margin-bottom:1.5rem">${cats.map(x => `<button class="chip ${x === c ? "on" : ""}" data-c="${x}">${x}</button>`).join("")}</div><div class="grid g3" id="nl"></div></div></section>`;
   const draw = () => $("#nl").innerHTML = NOTICIAS.filter(n => c === "Todas" || n.cat === c).map(newsCard).join("");
   $("#nch").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; c = b.dataset.c; $$(".chip", $("#nch")).forEach(x => x.classList.toggle("on", x === b)); draw(); });
   draw();
@@ -573,15 +573,15 @@ pages.noticia = (q, id) => {
   main.innerHTML = phead(n.titulo, n.bajada, [["Noticias", "#/noticias"], [n.cat]]) + `<div class="wrap layout"><article class="panel prose"><div class="news__img" style="background:${n.color};border-radius:12px;margin-bottom:1.4rem">${n.icon}</div><time style="color:var(--gris);font-weight:800">${fmtFecha(n.fecha)}</time><p style="margin-top:1rem">${n.cuerpo}</p><p>${n.cuerpo}</p></article>
   <aside class="aside"><div class="card card__pad side-list"><h3 style="font-size:1rem">Más noticias</h3>${NOTICIAS.filter(x => x.id !== n.id).slice(0, 4).map(x => `<a href="#/noticias/${x.id}"><span>${x.icon}</span>${x.titulo}</a>`).join("")}</div></aside></div>`;
 };
-pages.agenda = () => { main.innerHTML = phead("Agenda de eventos", "Actividades culturales, deportivas y comunitarias.", [["Turismo"], ["Agenda"]], "🗓️") + `<section class="section" style="padding-top:2rem"><div class="wrap grid g2">${AGENDA.map(eventCard).join("")}</div></section>`; };
+pages.agenda = () => { main.innerHTML = phead("Agenda de eventos", "Actividades culturales, deportivas y comunitarias.", [["Turismo"], ["Agenda"]], "<i class=ic style=-webkit-mask-image:url(img/icons/calendar.png);mask-image:url(img/icons/calendar.png)></i>") + `<section class="section" style="padding-top:2rem"><div class="wrap grid g2">${AGENDA.map(eventCard).join("")}</div></section>`; };
 pages.servicio = (q, id) => {
   const s = SERVICIOS[id]; if (!s) return pages.notfound();
-  main.innerHTML = phead(s.titulo, s.texto, [["Servicios"], [s.titulo]], s.icon) + `<div class="wrap layout"><div class="panel"><h2><i>📌</i>Información</h2>${s.items.map(i => `<div class="kv" style="padding:.8rem 0;border-bottom:1px solid var(--linea)"><i>•</i><div><b>${i[0]}</b><br><span style="color:var(--gris)">${i[1]}</span></div></div>`).join("")}
-  <div class="note note--info"><span>🛠️</span><div>Sección modelo: lista para completar con información oficial.</div></div></div>
-  <aside class="aside"><div class="cta-box"><h3>¿Algo no funciona?</h3><p>Hacé tu reclamo y seguí su estado online.</p><a class="btn btn--sun btn--block" href="#/reclamos">📢 Hacer un reclamo</a></div></aside></div>`;
+  main.innerHTML = phead(s.titulo, s.texto, [["Servicios"], [s.titulo]], s.icon) + `<div class="wrap layout"><div class="panel"><h2><i><i class=ic style=-webkit-mask-image:url(img/icons/pin.png);mask-image:url(img/icons/pin.png)></i></i>Información</h2>${s.items.map(i => `<div class="kv" style="padding:.8rem 0;border-bottom:1px solid var(--linea)"><i>•</i><div><b>${i[0]}</b><br><span style="color:var(--gris)">${i[1]}</span></div></div>`).join("")}
+  <div class="note note--info"><span><i class=ic style=-webkit-mask-image:url(img/icons/maintenance.png);mask-image:url(img/icons/maintenance.png)></i></span><div>Sección modelo: lista para completar con información oficial.</div></div></div>
+  <aside class="aside"><div class="cta-box"><h3>¿Algo no funciona?</h3><p>Hacé tu reclamo y seguí su estado online.</p><a class="btn btn--sun btn--block" href="#/reclamos"><i class=ic style=-webkit-mask-image:url(img/icons/megaphone.png);mask-image:url(img/icons/megaphone.png)></i> Hacer un reclamo</a></div></aside></div>`;
 };
 pages.municipio = () => {
-  main.innerHTML = phead("Municipio", "Conocé quiénes trabajan para la ciudad y accedé a la información pública.", [["Municipio"]], "🏛️") + `
+  main.innerHTML = phead("Municipio", "Conocé quiénes trabajan para la ciudad y accedé a la información pública.", [["Municipio"]], "<i class=ic style=-webkit-mask-image:url(img/icons/city-hall.png);mask-image:url(img/icons/city-hall.png)></i>") + `
   <section class="section anchor" id="intendencia" style="padding-top:2.5rem"><div class="wrap grid g2" style="align-items:center">
     <div><span class="kicker">Intendencia</span><h2>Nombre del Intendente</h2><p class="prose">Mensaje institucional del intendente para los vecinos. Este espacio se completa con la biografía, los ejes de gestión y los canales de contacto directo.</p><a class="btn btn--primary" href="#/contacto">Escribir a Intendencia</a></div>
     <div class="card" style="aspect-ratio:4/3;display:grid;place-items:center;background:var(--violeta)"><img src="img/logo-blanco.png" alt="" style="width:70%"></div></div></section>
@@ -589,24 +589,24 @@ pages.municipio = () => {
     ${["Gobierno", "Hacienda", "Obras y Servicios Públicos", "Desarrollo Social", "Salud", "Cultura y Turismo", "Deportes", "Ambiente"].map(a => `<div class="card person"><div class="avatar">${a[0]}</div><b>Secretaría de ${a}</b><br><small>Nombre del funcionario</small></div>`).join("")}</div></div></section>
   <section class="section anchor" id="concejo"><div class="wrap grid g2">
     <div><span class="kicker">Poder legislativo</span><h2>Concejo Deliberante</h2><p>Sesiones ordinarias cada 15 días. Las sesiones son públicas.</p><a class="btn btn--ghost" href="#" onclick="return false">Ver ordenanzas</a></div>
-    <div class="anchor" id="boletin"><span class="kicker">Normativa</span><h2>Boletín Oficial</h2><div class="card">${["Ordenanza 1234/2026 – Presupuesto 2027", "Decreto 210/2026 – Feriado local", "Ordenanza 1229/2026 – Guía comercial digital", "Resolución 88/2026 – Tarifaria"].map(d => `<div class="doc"><span>📄</span><div><b>${d}</b><br><small>PDF · ejemplo</small></div><button class="btn btn--ghost btn--sm" onclick="this.textContent='✓'">Descargar</button></div>`).join("")}</div></div></div></section>
+    <div class="anchor" id="boletin"><span class="kicker">Normativa</span><h2>Boletín Oficial</h2><div class="card">${["Ordenanza 1234/2026 – Presupuesto 2027", "Decreto 210/2026 – Feriado local", "Ordenanza 1229/2026 – Guía comercial digital", "Resolución 88/2026 – Tarifaria"].map(d => `<div class="doc"><span><i class=ic style=-webkit-mask-image:url(img/icons/document.png);mask-image:url(img/icons/document.png)></i></span><div><b>${d}</b><br><small>PDF · ejemplo</small></div><button class="btn btn--ghost btn--sm" onclick="this.textContent='✓'">Descargar</button></div>`).join("")}</div></div></div></section>
   <section class="section section--lila anchor" id="historia"><div class="wrap" style="max-width:820px"><span class="kicker">Nuestra ciudad</span><h2>Historia de Pilar</h2><p class="prose">Pilar se ubica a orillas del río Xanaes (Río Segundo), en el departamento Río Segundo de la provincia de Córdoba. Su capilla, presente en el escudo municipal, y el río que la atraviesa forman parte de la identidad de la ciudad. <span class="demo">Texto a completar con la historia oficial</span></p></div></section>
-  <section class="section anchor" id="transparencia"><div class="wrap"><span class="kicker">Gobierno abierto</span><h2>Transparencia</h2><div class="grid g4" style="margin-top:1.2rem">${[["📊", "Presupuesto"], ["🧾", "Compras y licitaciones"], ["👥", "Personal"], ["📑", "Declaraciones juradas"]].map(x => `<div class="card tcard"><div class="tcard__ic">${x[0]}</div><h3>${x[1]}</h3><p>Información pública disponible para consulta.</p></div>`).join("")}</div></div></section>`;
+  <section class="section anchor" id="transparencia"><div class="wrap"><span class="kicker">Gobierno abierto</span><h2>Transparencia</h2><div class="grid g4" style="margin-top:1.2rem">${[["<i class=ic style=-webkit-mask-image:url(img/icons/bar-chart.png);mask-image:url(img/icons/bar-chart.png)></i>", "Presupuesto"], ["<i class=ic style=-webkit-mask-image:url(img/icons/receipt.png);mask-image:url(img/icons/receipt.png)></i>", "Compras y licitaciones"], ["<i class=ic style=-webkit-mask-image:url(img/icons/user-group-man-man.png);mask-image:url(img/icons/user-group-man-man.png)></i>", "Personal"], ["<i class=ic style=-webkit-mask-image:url(img/icons/documents.png);mask-image:url(img/icons/documents.png)></i>", "Declaraciones juradas"]].map(x => `<div class="card tcard"><div class="tcard__ic">${x[0]}</div><h3>${x[1]}</h3><p>Información pública disponible para consulta.</p></div>`).join("")}</div></div></section>`;
 };
 pages.contacto = () => {
-  main.innerHTML = phead("Contacto", "Estamos para ayudarte. Escribinos o acercate al Palacio Municipal.", [["Contacto"]], "✉️") + `
-  <div class="wrap layout"><div class="panel"><h2><i>✉️</i>Envianos tu consulta</h2>
+  main.innerHTML = phead("Contacto", "Estamos para ayudarte. Escribinos o acercate al Palacio Municipal.", [["Contacto"]], "<i class=ic style=-webkit-mask-image:url(img/icons/mail.png);mask-image:url(img/icons/mail.png)></i>") + `
+  <div class="wrap layout"><div class="panel"><h2><i><i class=ic style=-webkit-mask-image:url(img/icons/mail.png);mask-image:url(img/icons/mail.png)></i></i>Envianos tu consulta</h2>
     <form class="form" id="cform" novalidate><div class="row"><div class="field"><label>Nombre *</label><input class="input" name="n" required><span class="err">Obligatorio</span></div><div class="field"><label>Correo *</label><input class="input" type="email" name="e" required><span class="err">Correo inválido</span></div></div>
     <div class="field"><label>Área</label><select class="input" name="a">${["Intendencia", "Trámites", "Comercio", "Obras", "Salud", "Cultura", "Otro"].map(a => `<option>${a}</option>`).join("")}</select></div>
     <div class="field"><label>Mensaje *</label><textarea class="input" name="m" rows="4" required></textarea><span class="err">Escribí tu mensaje</span></div><button class="btn btn--primary">Enviar</button></form>
     <div class="where__map" id="cmap" style="margin-top:1.5rem;height:280px"></div></div>
     <aside class="aside"><div class="card card__pad side-list"><h3 style="font-size:1rem">Teléfonos útiles <span class="demo">ejemplo</span></h3>
-      ${[["🏛️", "Palacio Municipal", "(03572) 000-000"], ["🚑", "Emergencias", "107"], ["🚒", "Bomberos", "100"], ["🚓", "Policía", "101"], ["🏥", "Dispensario", "(03572) 000-001"], ["💧", "Defensa Civil", "103"]].map(t => `<a href="tel:${t[2].replace(/\D/g, "")}"><span>${t[0]}</span><div>${t[1]}<br><small style="color:var(--gris)">${t[2]}</small></div></a>`).join("")}</div></aside></div>`;
+      ${[["<i class=ic style=-webkit-mask-image:url(img/icons/city-hall.png);mask-image:url(img/icons/city-hall.png)></i>", "Palacio Municipal", "(03572) 000-000"], ["<i class=ic style=-webkit-mask-image:url(img/icons/ambulance.png);mask-image:url(img/icons/ambulance.png)></i>", "Emergencias", "107"], ["<i class=ic style=-webkit-mask-image:url(img/icons/fire-truck.png);mask-image:url(img/icons/fire-truck.png)></i>", "Bomberos", "100"], ["<i class=ic style=-webkit-mask-image:url(img/icons/police-badge.png);mask-image:url(img/icons/police-badge.png)></i>", "Policía", "101"], ["<i class=ic style=-webkit-mask-image:url(img/icons/hospital.png);mask-image:url(img/icons/hospital.png)></i>", "Dispensario", "(03572) 000-001"], ["<i class=ic style=-webkit-mask-image:url(img/icons/water.png);mask-image:url(img/icons/water.png)></i>", "Defensa Civil", "103"]].map(t => `<a href="tel:${t[2].replace(/\D/g, "")}"><span>${t[0]}</span><div>${t[1]}<br><small style="color:var(--gris)">${t[2]}</small></div></a>`).join("")}</div></aside></div>`;
   const m = makeMap($("#cmap"), { center: [PALACIO.lat, PALACIO.lng], zoom: 16 });
-  if (m) L.marker([PALACIO.lat, PALACIO.lng], { icon: pinIcon("🏛️") }).addTo(m).bindPopup("<b>Palacio Municipal</b>");
+  if (m) L.marker([PALACIO.lat, PALACIO.lng], { icon: pinIcon("<i class=ic style=-webkit-mask-image:url(img/icons/city-hall.png);mask-image:url(img/icons/city-hall.png)></i>") }).addTo(m).bindPopup("<b>Palacio Municipal</b>");
   $("#cform").addEventListener("submit", e => { e.preventDefault(); let ok = true; $$("[required]", e.target).forEach(i => { const v = i.checkValidity() && i.value.trim(); i.closest(".field").classList.toggle("invalid", !v); if (!v) ok = false; }); if (ok) { e.target.reset(); toast("¡Mensaje enviado! Te responderemos a la brevedad."); } });
 };
-pages.notfound = () => { main.innerHTML = `<div class="wrap empty" style="padding:6rem 1rem"><b>🧭</b><h2>No encontramos esta página</h2><p>Puede que se haya movido.</p><a class="btn btn--primary" href="#/">Volver al inicio</a></div>`; };
+pages.notfound = () => { main.innerHTML = `<div class="wrap empty" style="padding:6rem 1rem"><b><i class=ic style=-webkit-mask-image:url(img/icons/route.png);mask-image:url(img/icons/route.png)></i></b><h2>No encontramos esta página</h2><p>Puede que se haya movido.</p><a class="btn btn--primary" href="#/">Volver al inicio</a></div>`; };
 
 /* ---------- Router ---------- */
 function route() {
@@ -646,7 +646,7 @@ route();
 const chat = $("#chat"), cb = $("#chatBody");
 const say = (html, who = "bot") => { const d = document.createElement("div"); d.className = "msg msg--" + who; d.innerHTML = html; cb.appendChild(d); cb.scrollTop = cb.scrollHeight; };
 const quick = () => say(`<div class="qr">${["Sacar turno", "Pasaporte", "Pagar tasas", "Hacer un reclamo", "Registrar comercio", "Teléfonos"].map(x => `<button>${x}</button>`).join("")}</div>`);
-function openChat() { chat.hidden = false; if (!cb.children.length) { say("¡Hola! 👋 Soy el asistente de la Municipalidad de Pilar. ¿En qué te puedo ayudar?"); quick(); } $("#chatInput").focus(); }
+function openChat() { chat.hidden = false; if (!cb.children.length) { say("¡Hola! Soy el asistente de la Municipalidad de Pilar. ¿En qué te puedo ayudar?"); quick(); } $("#chatInput").focus(); }
 $("#fab").addEventListener("click", () => chat.hidden ? openChat() : (chat.hidden = true));
 $("#chatClose").addEventListener("click", () => (chat.hidden = true));
 cb.addEventListener("click", e => { const b = e.target.closest(".qr button"); if (b) answer(b.textContent); if (e.target.closest("a")) chat.hidden = window.innerWidth < 640; });
@@ -666,6 +666,6 @@ function answer(txt) {
     [/hola|buen/, '¡Hola! Contame qué trámite necesitás.'],
   ];
   const r = rules.find(([re]) => re.test(n));
-  setTimeout(() => { say(r ? r[1] : `No estoy seguro 🤔. Probá buscarlo: <a href="#" onclick="return false" data-s="${esc(txt)}">buscar “${esc(txt)}”</a>`); if (!r) { const a = cb.lastChild.querySelector("[data-s]"); a.addEventListener("click", () => openSearch(a.dataset.s)); } quick(); }, 350);
+  setTimeout(() => { say(r ? r[1] : `No estoy seguro. Probá buscarlo: <a href="#" onclick="return false" data-s="${esc(txt)}">buscar “${esc(txt)}”</a>`); if (!r) { const a = cb.lastChild.querySelector("[data-s]"); a.addEventListener("click", () => openSearch(a.dataset.s)); } quick(); }, 350);
 }
 })();

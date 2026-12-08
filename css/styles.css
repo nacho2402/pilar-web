@@ -442,3 +442,28 @@ body.hc .card,body.hc .panel{border-width:2px}
   .topbar__date{display:none}
   .tabs{top:76px}
 }
+
+/* Íconos Icons8 (iOS Filled) – se colorean con currentColor vía máscara */
+.ic{display:inline-block;width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.qcard__ic,.tcard__ic,.biz__ic,.panel h2 i,.phead__icon{background:var(--violeta);color:#fff}
+.qcard__ic .ic,.tcard__ic .ic,.biz__ic .ic{width:26px;height:26px}
+.biz.on .biz__ic{background:var(--sol);color:var(--violeta-900)}
+.phead__icon{background:rgba(255,255,255,.14)}
+.phead__icon .ic{width:30px;height:30px}
+.panel h2 i .ic{width:20px;height:20px}
+.news__img{color:#fff}
+.news__img .ic{width:72px;height:72px;opacity:.95}
+.opt span,.kv i,.side-list a span,.sr span,.doc span{flex:none;width:36px;height:36px;border-radius:10px;background:var(--violeta);color:#fff;display:grid;place-items:center;font-size:1rem}
+.opt.on span{background:var(--sol);color:var(--violeta-900)}
+.kv i .ic,.side-list a span .ic,.sr span .ic,.doc span .ic{width:20px;height:20px}
+.opt span .ic{width:22px;height:22px}
+.pin span{display:grid;place-items:center;color:#fff}
+.pin span .ic{width:18px;height:18px}
+.pin--new span,.pin--sel span{color:var(--violeta-900)}
+.empty b .ic{width:48px;height:48px;color:var(--violeta-300)}
+.topbar .ic{width:15px;height:15px;vertical-align:-.25em}
+.footer p .ic{color:var(--sol)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--violeta);margin:0 .2rem 0 .4rem}
+.dot--new{background:var(--sol)}
+.footer__bottom .credits a{display:inline;padding:0;color:inherit;text-decoration:underline;font-size:inherit}
+.panel h2 i .ic,.kv i .ic{background:currentColor;border-radius:0;display:inline-block}

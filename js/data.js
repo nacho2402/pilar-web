@@ -6,17 +6,17 @@ const PILAR_CENTER = [-31.6792, -63.8797];
 const PALACIO = { nombre: "Palacio Municipal", dir: "Plaza principal · Pilar, Córdoba", lat: -31.6789, lng: -63.8792 };
 
 const CATEGORIAS = [
-  { id: "documentacion", nombre: "Documentación", icon: "🪪" },
-  { id: "transito", nombre: "Tránsito", icon: "🚗" },
-  { id: "comercio", nombre: "Comercio e industria", icon: "🏪" },
-  { id: "tasas", nombre: "Tasas y pagos", icon: "💳" },
-  { id: "obras", nombre: "Obras privadas", icon: "🏗️" },
-  { id: "social", nombre: "Desarrollo social", icon: "🤝" },
+  { id: "documentacion", nombre: "Documentación", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/identification-documents.png);mask-image:url(img/icons/identification-documents.png)></i>" },
+  { id: "transito", nombre: "Tránsito", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/car.png);mask-image:url(img/icons/car.png)></i>" },
+  { id: "comercio", nombre: "Comercio e industria", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/shop.png);mask-image:url(img/icons/shop.png)></i>" },
+  { id: "tasas", nombre: "Tasas y pagos", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/bank-cards.png);mask-image:url(img/icons/bank-cards.png)></i>" },
+  { id: "obras", nombre: "Obras privadas", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/crane.png);mask-image:url(img/icons/crane.png)></i>" },
+  { id: "social", nombre: "Desarrollo social", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/handshake.png);mask-image:url(img/icons/handshake.png)></i>" },
 ];
 
 const TRAMITES = [
   {
-    slug: "pasaporte", titulo: "Pasaporte", cat: "documentacion", icon: "🛂", turno: true, online: false, destacado: true,
+    slug: "pasaporte", titulo: "Pasaporte", cat: "documentacion", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/passport.png);mask-image:url(img/icons/passport.png)></i>", turno: true, online: false, destacado: true,
     resumen: "Tramitá tu pasaporte argentino en el Centro de Documentación municipal, sin viajar a la ciudad de Córdoba.",
     que: "El pasaporte es el documento de viaje que acredita tu identidad y nacionalidad para salir del país. Lo emite el RENAPER y podés iniciarlo en el Centro de Documentación de Pilar, con turno previo. Tiene una validez de 10 años para mayores de 18 y de 5 años para menores.",
     requisitos: {
@@ -55,7 +55,7 @@ const TRAMITES = [
     ],
   },
   {
-    slug: "dni", titulo: "DNI", cat: "documentacion", icon: "🪪", turno: true, destacado: true,
+    slug: "dni", titulo: "DNI", cat: "documentacion", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/identification-documents.png);mask-image:url(img/icons/identification-documents.png)></i>", turno: true, destacado: true,
     resumen: "Nuevo ejemplar, actualización de los 5–8 y 14 años, cambio de domicilio y extravío.",
     que: "Gestioná tu Documento Nacional de Identidad en el Registro Civil local. Incluye actualizaciones obligatorias, cambio de domicilio y nuevos ejemplares por robo o extravío.",
     requisitos: { "General": ["DNI anterior o denuncia de extravío.", "Constancia de domicilio si hay cambio.", "Para menores: presencia de madre, padre o tutor con DNI."] },
@@ -65,7 +65,7 @@ const TRAMITES = [
     faq: [["¿Cuándo tengo que actualizar el DNI?", "Entre los 5 y 8 años y a partir de los 14 años."]],
   },
   {
-    slug: "licencia-de-conducir", titulo: "Licencia de conducir", cat: "transito", icon: "🚗", turno: true, destacado: true,
+    slug: "licencia-de-conducir", titulo: "Licencia de conducir", cat: "transito", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/car.png);mask-image:url(img/icons/car.png)></i>", turno: true, destacado: true,
     resumen: "Original, renovación, ampliación de categoría y duplicado de tu licencia nacional.",
     que: "La Licencia Nacional de Conducir habilita a circular en todo el país. En Pilar podés tramitar el original, renovarla, ampliar categoría o pedir un duplicado.",
     requisitos: { "Original": ["DNI con domicilio en Pilar.", "Curso de educación vial aprobado.", "Examen psicofísico, teórico y práctico.", "Grupo sanguíneo.", "Libre deuda de infracciones (CENAT)."], "Renovación": ["DNI.", "Licencia anterior.", "Examen psicofísico.", "Pago del CENAT."] },
@@ -75,7 +75,7 @@ const TRAMITES = [
     faq: [["¿Puedo manejar con la licencia vencida?", "No. Hay 90 días de tolerancia solo si tenés turno de renovación."]],
   },
   {
-    slug: "habilitacion-comercial", titulo: "Habilitación comercial", cat: "comercio", icon: "🏪", turno: true, online: true, destacado: true,
+    slug: "habilitacion-comercial", titulo: "Habilitación comercial", cat: "comercio", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/shop.png);mask-image:url(img/icons/shop.png)></i>", turno: true, online: true, destacado: true,
     resumen: "Habilitá tu comercio, industria o servicio en la ciudad de Pilar.",
     que: "Todo local comercial, industrial o de servicios necesita la habilitación municipal para funcionar. El trámite verifica las condiciones de seguridad, higiene y uso de suelo.",
     requisitos: { "Personas humanas": ["DNI del titular.", "Constancia de CUIT/AFIP.", "Contrato de alquiler o escritura del local.", "Plano o croquis del local.", "Certificado de bomberos.", "Libre deuda de tasas municipales."], "Sociedades": ["Estatuto y acta de designación de autoridades.", "CUIT de la sociedad.", "Mismos requisitos del local."] },
@@ -85,7 +85,7 @@ const TRAMITES = [
     faq: [["¿Mi comercio aparece en la guía?", "Sí, una vez habilitado podés registrarlo en la Guía Comercial para que figure en el mapa."]],
   },
   {
-    slug: "tasas-municipales", titulo: "Pago de tasas municipales", cat: "tasas", icon: "💳", online: true, destacado: true,
+    slug: "tasas-municipales", titulo: "Pago de tasas municipales", cat: "tasas", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/bank-cards.png);mask-image:url(img/icons/bank-cards.png)></i>", online: true, destacado: true,
     resumen: "Consultá y pagá la tasa de servicios a la propiedad, comercio y automotor.",
     que: "Consultá tu deuda, descargá cupones y pagá online con tarjeta, transferencia o en los puntos de cobro habilitados.",
     requisitos: { "General": ["Número de cuenta o partida.", "DNI o CUIT del titular."] },
@@ -94,26 +94,26 @@ const TRAMITES = [
     donde: { lugar: "Rentas Municipales", dir: "Palacio Municipal", horario: "Lunes a viernes de 7 a 13 hs", tel: "(03572) 000-000 int. 110" },
     faq: [["¿Puedo adherirme a débito automático?", "Sí, desde Rentas o en la oficina con tu CBU."]],
   },
-  { slug: "libre-deuda", titulo: "Certificado de libre deuda", cat: "tasas", icon: "📄", online: true, destacado: true, resumen: "Solicitá el libre deuda de inmuebles, comercios o automotores." },
-  { slug: "patente-automotor", titulo: "Patente automotor", cat: "transito", icon: "🚙", online: true, resumen: "Alta, baja y pago del impuesto automotor municipal." },
-  { slug: "infracciones", titulo: "Consulta de infracciones", cat: "transito", icon: "🚦", online: true, resumen: "Consultá y pagá multas de tránsito o presentá un descargo." },
-  { slug: "partidas", titulo: "Partidas de nacimiento, matrimonio y defunción", cat: "documentacion", icon: "📜", turno: true, resumen: "Pedí copias de actas del Registro Civil." },
-  { slug: "planos-de-obra", titulo: "Presentación de planos de obra", cat: "obras", icon: "📐", turno: true, resumen: "Permisos de edificación, ampliaciones y regularización de obras." },
-  { slug: "conexion-servicios", titulo: "Conexión de agua y cloacas", cat: "obras", icon: "🚰", resumen: "Solicitá la conexión domiciliaria a la red." },
-  { slug: "carnet-manipulador", titulo: "Carnet de manipulación de alimentos", cat: "comercio", icon: "🍽️", turno: true, resumen: "Curso y carnet obligatorio para trabajar con alimentos." },
-  { slug: "ayuda-social", titulo: "Asistencia social", cat: "social", icon: "🤝", turno: true, resumen: "Programas de acompañamiento, módulos alimentarios y ayudas económicas." },
-  { slug: "tarifa-social", titulo: "Tarifa social", cat: "social", icon: "🏠", resumen: "Solicitá el beneficio de tasa reducida para tu vivienda." },
+  { slug: "libre-deuda", titulo: "Certificado de libre deuda", cat: "tasas", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/document.png);mask-image:url(img/icons/document.png)></i>", online: true, destacado: true, resumen: "Solicitá el libre deuda de inmuebles, comercios o automotores." },
+  { slug: "patente-automotor", titulo: "Patente automotor", cat: "transito", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/suv.png);mask-image:url(img/icons/suv.png)></i>", online: true, resumen: "Alta, baja y pago del impuesto automotor municipal." },
+  { slug: "infracciones", titulo: "Consulta de infracciones", cat: "transito", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/traffic-light.png);mask-image:url(img/icons/traffic-light.png)></i>", online: true, resumen: "Consultá y pagá multas de tránsito o presentá un descargo." },
+  { slug: "partidas", titulo: "Partidas de nacimiento, matrimonio y defunción", cat: "documentacion", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/certificate.png);mask-image:url(img/icons/certificate.png)></i>", turno: true, resumen: "Pedí copias de actas del Registro Civil." },
+  { slug: "planos-de-obra", titulo: "Presentación de planos de obra", cat: "obras", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/blueprint.png);mask-image:url(img/icons/blueprint.png)></i>", turno: true, resumen: "Permisos de edificación, ampliaciones y regularización de obras." },
+  { slug: "conexion-servicios", titulo: "Conexión de agua y cloacas", cat: "obras", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/water-pipe.png);mask-image:url(img/icons/water-pipe.png)></i>", resumen: "Solicitá la conexión domiciliaria a la red." },
+  { slug: "carnet-manipulador", titulo: "Carnet de manipulación de alimentos", cat: "comercio", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/restaurant.png);mask-image:url(img/icons/restaurant.png)></i>", turno: true, resumen: "Curso y carnet obligatorio para trabajar con alimentos." },
+  { slug: "ayuda-social", titulo: "Asistencia social", cat: "social", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/handshake.png);mask-image:url(img/icons/handshake.png)></i>", turno: true, resumen: "Programas de acompañamiento, módulos alimentarios y ayudas económicas." },
+  { slug: "tarifa-social", titulo: "Tarifa social", cat: "social", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/home.png);mask-image:url(img/icons/home.png)></i>", resumen: "Solicitá el beneficio de tasa reducida para tu vivienda." },
 ];
 
 const RUBROS = [
-  { id: "Gastronomía", icon: "🍕" },
-  { id: "Almacén y súper", icon: "🛒" },
-  { id: "Salud", icon: "💊" },
-  { id: "Indumentaria", icon: "👕" },
-  { id: "Servicios", icon: "🔧" },
-  { id: "Alojamiento", icon: "🛏️" },
-  { id: "Agro", icon: "🌾" },
-  { id: "Otros", icon: "🏬" },
+  { id: "Gastronomía", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/restaurant.png);mask-image:url(img/icons/restaurant.png)></i>" },
+  { id: "Almacén y súper", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/shopping-cart.png);mask-image:url(img/icons/shopping-cart.png)></i>" },
+  { id: "Salud", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/pill.png);mask-image:url(img/icons/pill.png)></i>" },
+  { id: "Indumentaria", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/t-shirt.png);mask-image:url(img/icons/t-shirt.png)></i>" },
+  { id: "Servicios", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/wrench.png);mask-image:url(img/icons/wrench.png)></i>" },
+  { id: "Alojamiento", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/bed.png);mask-image:url(img/icons/bed.png)></i>" },
+  { id: "Agro", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/wheat.png);mask-image:url(img/icons/wheat.png)></i>" },
+  { id: "Otros", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/shopping-bag.png);mask-image:url(img/icons/shopping-bag.png)></i>" },
 ];
 
 const COMERCIOS_DEMO = [
@@ -130,12 +130,12 @@ const COMERCIOS_DEMO = [
 ];
 
 const NOTICIAS = [
-  { id: 1, cat: "Obras", fecha: "2026-12-05", icon: "🏗️", color: "#E9DCEB", titulo: "Avanza la pavimentación de 12 nuevas cuadras", bajada: "Los trabajos alcanzan a barrios del sector norte y mejoran la conectividad con la ruta.", cuerpo: "La Municipalidad continúa con el plan de pavimentación urbana. En esta etapa se intervienen 12 cuadras que beneficiarán a más de 300 familias. Las obras incluyen cordón cuneta, desagües pluviales y señalización. Se solicita a los vecinos circular con precaución en las zonas de trabajo." },
-  { id: 2, cat: "Trámites", fecha: "2026-12-03", icon: "🛂", color: "#FFF1D6", titulo: "Ya se puede sacar el pasaporte en Pilar", bajada: "El Centro de Documentación incorporó el trámite con turnos online.", cuerpo: "Los vecinos ya no necesitan viajar para tramitar el pasaporte. El turno se solicita desde la web municipal y el documento llega al domicilio. La atención es de lunes a viernes por la mañana." },
-  { id: 3, cat: "Cultura", fecha: "2026-11-29", icon: "🎶", color: "#E3F5EC", titulo: "Llega una nueva edición de la Fiesta del Río", bajada: "Tres noches de música, gastronomía y artesanos en la costanera.", cuerpo: "La tradicional fiesta vuelve con artistas locales y regionales, patio de comidas con emprendedores de Pilar y feria de artesanos. La entrada es libre y gratuita." },
-  { id: 4, cat: "Salud", fecha: "2026-11-26", icon: "💉", color: "#E4EEFB", titulo: "Campaña de vacunación en los barrios", bajada: "Equipos de salud recorren los barrios con el calendario completo.", cuerpo: "Se aplican vacunas del calendario nacional para todas las edades. Es necesario llevar DNI y carnet de vacunación." },
-  { id: 5, cat: "Comercio", fecha: "2026-11-20", icon: "🏪", color: "#FBE5E3", titulo: "Lanzamos la Guía Comercial digital de Pilar", bajada: "Los comercios locales ya pueden registrarse y aparecer en el mapa de la ciudad.", cuerpo: "La nueva herramienta permite a cada comercio cargar sus datos, horarios y ubicación para que los vecinos y visitantes los encuentren fácilmente y lleguen con Google Maps." },
-  { id: 6, cat: "Ambiente", fecha: "2026-11-15", icon: "♻️", color: "#E3F5EC", titulo: "Nuevos puntos limpios para reciclar", bajada: "Se instalaron contenedores diferenciados en plazas y escuelas.", cuerpo: "Los puntos limpios reciben plásticos, cartón, vidrio y latas. El material se destina a la planta de separación local." },
+  { id: 1, cat: "Obras", fecha: "2026-12-05", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/crane.png);mask-image:url(img/icons/crane.png)></i>", color: "#5D2263", titulo: "Avanza la pavimentación de 12 nuevas cuadras", bajada: "Los trabajos alcanzan a barrios del sector norte y mejoran la conectividad con la ruta.", cuerpo: "La Municipalidad continúa con el plan de pavimentación urbana. En esta etapa se intervienen 12 cuadras que beneficiarán a más de 300 familias. Las obras incluyen cordón cuneta, desagües pluviales y señalización. Se solicita a los vecinos circular con precaución en las zonas de trabajo." },
+  { id: 2, cat: "Trámites", fecha: "2026-12-03", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/passport.png);mask-image:url(img/icons/passport.png)></i>", color: "#7A3A80", titulo: "Ya se puede sacar el pasaporte en Pilar", bajada: "El Centro de Documentación incorporó el trámite con turnos online.", cuerpo: "Los vecinos ya no necesitan viajar para tramitar el pasaporte. El turno se solicita desde la web municipal y el documento llega al domicilio. La atención es de lunes a viernes por la mañana." },
+  { id: 3, cat: "Cultura", fecha: "2026-11-29", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/musical-notes.png);mask-image:url(img/icons/musical-notes.png)></i>", color: "#4B1A50", titulo: "Llega una nueva edición de la Fiesta del Río", bajada: "Tres noches de música, gastronomía y artesanos en la costanera.", cuerpo: "La tradicional fiesta vuelve con artistas locales y regionales, patio de comidas con emprendedores de Pilar y feria de artesanos. La entrada es libre y gratuita." },
+  { id: 4, cat: "Salud", fecha: "2026-11-26", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/syringe.png);mask-image:url(img/icons/syringe.png)></i>", color: "#6E2F75", titulo: "Campaña de vacunación en los barrios", bajada: "Equipos de salud recorren los barrios con el calendario completo.", cuerpo: "Se aplican vacunas del calendario nacional para todas las edades. Es necesario llevar DNI y carnet de vacunación." },
+  { id: 5, cat: "Comercio", fecha: "2026-11-20", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/shop.png);mask-image:url(img/icons/shop.png)></i>", color: "#3E1543", titulo: "Lanzamos la Guía Comercial digital de Pilar", bajada: "Los comercios locales ya pueden registrarse y aparecer en el mapa de la ciudad.", cuerpo: "La nueva herramienta permite a cada comercio cargar sus datos, horarios y ubicación para que los vecinos y visitantes los encuentren fácilmente y lleguen con Google Maps." },
+  { id: 6, cat: "Ambiente", fecha: "2026-11-15", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/recycle-sign.png);mask-image:url(img/icons/recycle-sign.png)></i>", color: "#4B1A50", titulo: "Nuevos puntos limpios para reciclar", bajada: "Se instalaron contenedores diferenciados en plazas y escuelas.", cuerpo: "Los puntos limpios reciben plásticos, cartón, vidrio y latas. El material se destina a la planta de separación local." },
 ];
 
 const AGENDA = [
@@ -146,10 +146,10 @@ const AGENDA = [
 ];
 
 const SERVICIOS = {
-  recoleccion: { titulo: "Recolección de residuos", icon: "🚛", texto: "La recolección domiciliaria se realiza de lunes a sábado. Sacá los residuos en el horario indicado para tu zona y separá los reciclables para los días martes y viernes.", items: [["Zona centro", "Lunes a sábado · desde las 21 hs"], ["Zona norte y sur", "Lunes a sábado · desde las 7 hs"], ["Reciclables", "Martes y viernes"], ["Ramas y escombros", "Solicitalo desde Reclamos"]] },
-  salud: { titulo: "Salud · Dispensarios", icon: "🏥", texto: "Red de atención primaria de la salud con consultorios, vacunatorio y farmacia.", items: [["Dispensario central", "Lunes a viernes 7–19 hs"], ["Vacunatorio", "Lunes a viernes 8–12 hs"], ["Guardia", "24 horas · 107"]] },
-  deportes: { titulo: "Deportes", icon: "⚽", texto: "Escuelas deportivas municipales gratuitas para chicos, jóvenes y adultos mayores.", items: [["Fútbol infantil", "Polideportivo · Lun, mié y vie"], ["Vóley", "Polideportivo · Mar y jue"], ["Natación de verano", "Pileta municipal · enero y febrero"], ["Gimnasia adultos mayores", "Centro de jubilados"]] },
-  cultura: { titulo: "Cultura y Educación", icon: "🎭", texto: "Talleres culturales, biblioteca y propuestas educativas para todas las edades.", items: [["Talleres de música y danza", "Casa de la Cultura"], ["Biblioteca municipal", "Lunes a viernes 8–19 hs"], ["Punto digital", "Capacitaciones gratuitas"]] },
-  "accion-social": { titulo: "Desarrollo Social", icon: "🤝", texto: "Acompañamiento a familias, adultos mayores y personas con discapacidad.", items: [["Asistencia alimentaria", "Con turno"], ["Programa adultos mayores", "Centro de día"], ["Género y diversidad", "Atención confidencial"]] },
-  turismo: { titulo: "Qué hacer en Pilar", icon: "🌅", texto: "Pilar, a orillas del río Xanaes (Río Segundo), te espera con su costanera, su capilla histórica y la calidez de su gente.", items: [["Costanera del río", "Paseo, mates y atardeceres"], ["Capilla histórica", "Patrimonio de la ciudad"], ["Fiesta del Río", "Diciembre"], ["Gastronomía local", "Ver guía de comercios"]] },
+  recoleccion: { titulo: "Recolección de residuos", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/garbage-truck.png);mask-image:url(img/icons/garbage-truck.png)></i>", texto: "La recolección domiciliaria se realiza de lunes a sábado. Sacá los residuos en el horario indicado para tu zona y separá los reciclables para los días martes y viernes.", items: [["Zona centro", "Lunes a sábado · desde las 21 hs"], ["Zona norte y sur", "Lunes a sábado · desde las 7 hs"], ["Reciclables", "Martes y viernes"], ["Ramas y escombros", "Solicitalo desde Reclamos"]] },
+  salud: { titulo: "Salud · Dispensarios", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/hospital.png);mask-image:url(img/icons/hospital.png)></i>", texto: "Red de atención primaria de la salud con consultorios, vacunatorio y farmacia.", items: [["Dispensario central", "Lunes a viernes 7–19 hs"], ["Vacunatorio", "Lunes a viernes 8–12 hs"], ["Guardia", "24 horas · 107"]] },
+  deportes: { titulo: "Deportes", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/football2.png);mask-image:url(img/icons/football2.png)></i>", texto: "Escuelas deportivas municipales gratuitas para chicos, jóvenes y adultos mayores.", items: [["Fútbol infantil", "Polideportivo · Lun, mié y vie"], ["Vóley", "Polideportivo · Mar y jue"], ["Natación de verano", "Pileta municipal · enero y febrero"], ["Gimnasia adultos mayores", "Centro de jubilados"]] },
+  cultura: { titulo: "Cultura y Educación", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/theatre-mask.png);mask-image:url(img/icons/theatre-mask.png)></i>", texto: "Talleres culturales, biblioteca y propuestas educativas para todas las edades.", items: [["Talleres de música y danza", "Casa de la Cultura"], ["Biblioteca municipal", "Lunes a viernes 8–19 hs"], ["Punto digital", "Capacitaciones gratuitas"]] },
+  "accion-social": { titulo: "Desarrollo Social", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/handshake.png);mask-image:url(img/icons/handshake.png)></i>", texto: "Acompañamiento a familias, adultos mayores y personas con discapacidad.", items: [["Asistencia alimentaria", "Con turno"], ["Programa adultos mayores", "Centro de día"], ["Género y diversidad", "Atención confidencial"]] },
+  turismo: { titulo: "Qué hacer en Pilar", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/sunset.png);mask-image:url(img/icons/sunset.png)></i>", texto: "Pilar, a orillas del río Xanaes (Río Segundo), te espera con su costanera, su capilla histórica y la calidez de su gente.", items: [["Costanera del río", "Paseo, mates y atardeceres"], ["Capilla histórica", "Patrimonio de la ciudad"], ["Fiesta del Río", "Diciembre"], ["Gastronomía local", "Ver guía de comercios"]] },
 };
