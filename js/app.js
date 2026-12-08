@@ -580,6 +580,65 @@ pages.servicio = (q, id) => {
   <div class="note note--info"><span><i class=ic style=-webkit-mask-image:url(img/icons/maintenance.png);mask-image:url(img/icons/maintenance.png)></i></span><div>Sección modelo: lista para completar con información oficial.</div></div></div>
   <aside class="aside"><div class="cta-box"><h3>¿Algo no funciona?</h3><p>Hacé tu reclamo y seguí su estado online.</p><a class="btn btn--sun btn--block" href="#/reclamos"><i class=ic style=-webkit-mask-image:url(img/icons/megaphone.png);mask-image:url(img/icons/megaphone.png)></i> Hacer un reclamo</a></div></aside></div>`;
 };
+/* ---------- Historia de Pilar (fuente: Wikipedia, CC BY-SA 4.0) ---------- */
+const HIST = {
+  datos: [["1876", "Año de fundación"], ["18.539", "Habitantes (Censo 2022)"], ["10,8 km²", "Superficie"], ["330 m", "Altitud sobre el nivel del mar"], ["45 km", "Al sudeste de Córdoba capital"], ["Pilarense", "Gentilicio"]],
+  hitos: [
+    ["Antes de 1573", "Tierra de comechingones y sanavirones", "Las márgenes del río Segundo estaban habitadas por comechingones y sanavirones. En la zona hay importantes yacimientos arqueológicos con herramientas y artesanías de estas culturas. Sus habitantes llamaban al paraje <b>Umarasacate</b>."],
+    ["Siglo XVI", "Llegan los conquistadores", "Hay pruebas de un caserío en el lugar cuando llegaron los primeros españoles. Se cree que parte de la expedición que fundó Córdoba recorrió estas tierras rumbo al océano Atlántico. Poco después fueron repartidas entre compañeros de armas de Jerónimo Luis de Cabrera, fundador de Córdoba."],
+    ["Siglo XVII", "La merced de Umeresacat", "Las tierras se otorgaron en merced, por dos vidas, a Juan Martín Ximénez de Betancur (m. 1643), vecino de Córdoba del Tucumán, mencionado como I Señor del Mayorazgo de Umeresacat. Comprendían el antiguo asiento indígena sobre la costa del río, en el camino entre Córdoba y Santa Fe. La segunda vida recayó en su hijo, el alférez Juan Martín de Betancur."],
+    ["14 de agosto de 1819", "Belgrano acampa en Pilar", "El general Manuel Belgrano y su ejército acamparon a metros de la localidad. La capilla que alguna vez le sirvió de asilo lo recuerda con numerosas placas, y cada 20 de junio se le rinden honores."],
+    ["1876", "Fundación de Pilar", "Se funda la localidad, que toma el nombre de la Virgen del Pilar, su patrona."],
+    ["Siglo XX", "Restauración de la capilla histórica", "A principios del siglo se restaura la capilla Nuestra Señora del Pilar, hoy símbolo de la ciudad y presente en su escudo."],
+    ["Hoy", "Una ciudad que crece junto al río", "Pilar forma con Río Segundo, separadas solo por el río Xanaes, el aglomerado urbano Río Segundo–Pilar. Su ubicación sobre la Ruta Nacional 9 atrajo industrias alimentarias y cerealeras al parque industrial municipal."],
+  ],
+  censos: [[1980, 7026], [1991, 9172], [2001, 12488], [2010, 14809], [2022, 18539]],
+  lluvia: [112.5, 112.1, 97.5, 64.9, 23.9, 7.0, 6.1, 8.1, 28.1, 76.3, 98.9, 118.4],
+  temp: [23.7, 22.1, 20.6, 17.3, 13.7, 10.6, 9.6, 12.0, 14.9, 18.2, 21.1, 23.3],
+  escuelas: {
+    "Primera infancia": ["Sala Cuna Suyai"],
+    "Primarias": ["Escuela Juan Bautista Bustos", "Centro Educativo Zenón López", "Centro Educativo María Josefa González Casero", "Instituto Católico Nuestra Señora del Pilar"],
+    "Secundarias": ["I.P.E.A. y M. N.º 243 Eduardo Olivera", "Instituto Secundario Pellegrini", "Instituto Provincial de Enseñanza Lagunilla", "Instituto Nuestra Señora del Pilar", "CENMA N.º 161 Anexo Pilar", "IPEM N.º 436 (ex IPEM N.º 156 José Manuel Estrada, Anexo Pilar)"],
+  },
+  medios: [["FM TGUA Rock", "106.5 MHz"], ["FM Top Pilar", "97.7 MHz"], ["SSQH Digital", "Diario digital"]],
+};
+function historiaHTML() {
+  const max = Math.max(...HIST.censos.map(c => c[1])), maxLl = Math.max(...HIST.lluvia);
+  const meses = ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+  return `
+  <section class="section section--lila anchor" id="historia"><div class="wrap">
+    <div class="hist-intro">
+      <div><span class="kicker">Nuestra ciudad</span><h2>Historia de Pilar</h2>
+        <p class="prose">Pilar es una ciudad del departamento Río Segundo, en la provincia de Córdoba, a unos 45 kilómetros al sudeste de la capital. Está a la vera de la Ruta Nacional 9 y la separa de la vecina Río Segundo solo el curso del río Segundo o Xanaes. Con ella forma un único aglomerado urbano.</p></div>
+      <div class="hist-datos">${HIST.datos.map(d => `<div><b>${d[0]}</b><span>${d[1]}</span></div>`).join("")}</div>
+    </div>
+
+    <h3 class="hist-h">Línea de tiempo</h3>
+    <ol class="timeline">${HIST.hitos.map((h, i) => `<li class="tl" style="--d:${i * 80}ms"><span class="tl__when">${h[0]}</span><div class="tl__card"><h4>${h[1]}</h4><p>${h[2]}</p></div></li>`).join("")}</ol>
+
+    <div class="grid g2 hist-cards">
+      <article class="card card__pad"><span class="kicker">Toponimia</span><h3>De Umarasacate a Pilar</h3>
+        <p>El nombre primitivo del lugar fue <b>Umarasacate</b> (también <i>Umarsacate</i> o <i>Umeresacat</i>), una voz de origen sanavirón. El sufijo <b>-sacat</b> designa un pueblo o asiento indígena, como en Sinsacate, Salsacate o la vecina Costa Sacate.</p>
+        <p style="margin:0">La denominación actual honra a la <b>Virgen del Pilar</b>, patrona de la localidad, cuya fiesta se celebra el <b>12 de octubre</b>.</p></article>
+      <article class="card card__pad"><span class="kicker">Población</span><h3>Una ciudad que crece</h3>
+        <p>En el Censo 2022 Pilar tenía <b>18.539 habitantes</b>, un <b>20,3 % más</b> que en 2010.</p>
+        <div class="bars">${HIST.censos.map(c => `<div class="bar"><span>${c[0]}</span><div><i style="width:${(c[1] / max * 100).toFixed(1)}%"></i></div><b>${c[1].toLocaleString("es-AR")}</b></div>`).join("")}</div>
+        <small style="color:var(--gris)">Fuente: censos nacionales del INDEC.</small></article>
+    </div>
+
+    <article class="card card__pad hist-clima"><div class="hist-clima__head"><div><span class="kicker">Clima</span><h3>Templado, con veranos lluviosos</h3>
+      <p>Temperatura media anual de <b>17,3 °C</b> y <b>753,8 mm</b> de lluvia por año, concentrada entre octubre y marzo.</p></div>
+      <div class="hist-clima__kpi"><div><b>24,2 °C</b><span>Máxima media</span></div><div><b>11,6 °C</b><span>Mínima media</span></div><div><b>42,5 °C</b><span>Récord máximo</span></div><div><b>−7,3 °C</b><span>Récord mínimo</span></div></div></div>
+      <div class="rain" role="img" aria-label="Lluvia media mensual en milímetros">${HIST.lluvia.map((v, i) => `<div class="rain__m" title="${v.toLocaleString("es-AR")} mm · ${HIST.temp[i].toLocaleString("es-AR")} °C"><small>${Math.round(v)}</small><div><i style="height:${(v / maxLl * 100).toFixed(1)}%"></i></div><span>${meses[i]}</span></div>`).join("")}</div>
+      <small style="color:var(--gris)">Lluvia media mensual (mm). Estación Pilar Observatorio, período 1991–2020. Fuente: Servicio Meteorológico Nacional.</small></article>
+
+    <div class="grid g2 hist-cards">
+      <details class="acc"><summary>Instituciones educativas</summary><div>${Object.entries(HIST.escuelas).map(([n, l]) => `<p style="margin:.2rem 0 .3rem"><b>${n}</b></p><ul class="hist-list">${l.map(x => `<li>${x}</li>`).join("")}</ul>`).join("")}</div></details>
+      <details class="acc"><summary>Medios de comunicación</summary><div><ul class="hist-list">${HIST.medios.map(m => `<li><b>${m[0]}</b> · ${m[1]}</li>`).join("")}</ul></div></details>
+    </div>
+    <p class="hist-src">Fuente: artículo <a href="https://es.wikipedia.org/wiki/Pilar_(C%C3%B3rdoba)" target="_blank" rel="noopener">«Pilar (Córdoba)»</a> de Wikipedia, adaptado bajo licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+  </div></section>`;
+}
 pages.municipio = () => {
   main.innerHTML = phead("Municipio", "Conocé quiénes trabajan para la ciudad y accedé a la información pública.", [["Municipio"]], "<i class=ic style=-webkit-mask-image:url(img/icons/city-hall.png);mask-image:url(img/icons/city-hall.png)></i>", { src: "img/secciones/municipio.jpg", alt: "Fachada del Palacio Municipal de Pilar", caption: "Palacio Municipal · Pilar, Córdoba" }) + `
   <section class="section anchor" id="intendencia" style="padding-top:2.5rem"><div class="wrap grid g2" style="align-items:center">
@@ -590,7 +649,7 @@ pages.municipio = () => {
   <section class="section anchor" id="concejo"><div class="wrap grid g2">
     <div><span class="kicker">Poder legislativo</span><h2>Concejo Deliberante</h2><p>Sesiones ordinarias cada 15 días. Las sesiones son públicas.</p><a class="btn btn--ghost" href="#" onclick="return false">Ver ordenanzas</a></div>
     <div class="anchor" id="boletin"><span class="kicker">Normativa</span><h2>Boletín Oficial</h2><div class="card">${["Ordenanza 1234/2026 – Presupuesto 2027", "Decreto 210/2026 – Feriado local", "Ordenanza 1229/2026 – Guía comercial digital", "Resolución 88/2026 – Tarifaria"].map(d => `<div class="doc"><span><i class=ic style=-webkit-mask-image:url(img/icons/document.png);mask-image:url(img/icons/document.png)></i></span><div><b>${d}</b><br><small>PDF · ejemplo</small></div><button class="btn btn--ghost btn--sm" onclick="this.textContent='✓'">Descargar</button></div>`).join("")}</div></div></div></section>
-  <section class="section section--lila anchor" id="historia"><div class="wrap" style="max-width:820px"><span class="kicker">Nuestra ciudad</span><h2>Historia de Pilar</h2><p class="prose">Pilar se ubica a orillas del río Xanaes (Río Segundo), en el departamento Río Segundo de la provincia de Córdoba. Su capilla, presente en el escudo municipal, y el río que la atraviesa forman parte de la identidad de la ciudad. <span class="demo">Texto a completar con la historia oficial</span></p></div></section>
+  ${historiaHTML()}
   <section class="section anchor" id="transparencia"><div class="wrap"><span class="kicker">Gobierno abierto</span><h2>Transparencia</h2><div class="grid g4" style="margin-top:1.2rem">${[["<i class=ic style=-webkit-mask-image:url(img/icons/bar-chart.png);mask-image:url(img/icons/bar-chart.png)></i>", "Presupuesto"], ["<i class=ic style=-webkit-mask-image:url(img/icons/receipt.png);mask-image:url(img/icons/receipt.png)></i>", "Compras y licitaciones"], ["<i class=ic style=-webkit-mask-image:url(img/icons/user-group-man-man.png);mask-image:url(img/icons/user-group-man-man.png)></i>", "Personal"], ["<i class=ic style=-webkit-mask-image:url(img/icons/documents.png);mask-image:url(img/icons/documents.png)></i>", "Declaraciones juradas"]].map(x => `<div class="card tcard"><div class="tcard__ic">${x[0]}</div><h3>${x[1]}</h3><p>Información pública disponible para consulta.</p></div>`).join("")}</div></div></section>`;
 };
 pages.contacto = () => {
@@ -635,6 +694,7 @@ function route() {
   $$(".nav__link").forEach(l => l.classList.remove("active"));
   const key = { tramites: 1, turnos: 1, municipio: 0, servicio: 2, reclamos: 2, comercios: 3, agenda: 4, noticias: 5, contacto: 6 }[a];
   if (key !== undefined) $$(".nav__list > .nav__item")[key]?.querySelector(".nav__link").classList.add("active");
+  const tls = $$(".tl", main); if (tls.length) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .2 }); tls.forEach(t => io.observe(t)); }
   if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth" }), 80);
   else window.scrollTo(0, 0);
   const h1 = $("h1", main); document.title = (h1 && a ? h1.textContent + " · " : "") + "Municipalidad de Pilar · Córdoba";
