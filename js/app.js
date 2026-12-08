@@ -113,8 +113,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- Componentes ---------- */
-const phead = (title, sub, crumbs = [], icon = "") => `
-<section class="phead"><div class="wrap">
+const phead = (title, sub, crumbs = [], icon = "", img = null) => `
+<section class="phead${img ? " phead--img" : ""}">${img ? `<figure class="phead__media"><img src="${img.src}" alt="${img.alt}" loading="eager">${img.caption ? `<figcaption>${img.caption}</figcaption>` : ""}</figure>` : ""}<div class="wrap phead__txt">
   <nav class="crumbs" aria-label="Migas de pan"><a href="#/">Inicio</a>${crumbs.map(c => `<span>/</span>${c[1] ? `<a href="${c[1]}">${c[0]}</a>` : `<b>${c[0]}</b>`}`).join("")}</nav>
   ${icon ? `<div class="phead__icon">${icon}</div>` : ""}
   <h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}
@@ -581,7 +581,7 @@ pages.servicio = (q, id) => {
   <aside class="aside"><div class="cta-box"><h3>¿Algo no funciona?</h3><p>Hacé tu reclamo y seguí su estado online.</p><a class="btn btn--sun btn--block" href="#/reclamos"><i class=ic style=-webkit-mask-image:url(img/icons/megaphone.png);mask-image:url(img/icons/megaphone.png)></i> Hacer un reclamo</a></div></aside></div>`;
 };
 pages.municipio = () => {
-  main.innerHTML = phead("Municipio", "Conocé quiénes trabajan para la ciudad y accedé a la información pública.", [["Municipio"]], "<i class=ic style=-webkit-mask-image:url(img/icons/city-hall.png);mask-image:url(img/icons/city-hall.png)></i>") + `
+  main.innerHTML = phead("Municipio", "Conocé quiénes trabajan para la ciudad y accedé a la información pública.", [["Municipio"]], "<i class=ic style=-webkit-mask-image:url(img/icons/city-hall.png);mask-image:url(img/icons/city-hall.png)></i>", { src: "img/secciones/municipio.jpg", alt: "Fachada del Palacio Municipal de Pilar", caption: "Palacio Municipal · Pilar, Córdoba" }) + `
   <section class="section anchor" id="intendencia" style="padding-top:2.5rem"><div class="wrap grid g2" style="align-items:center">
     <div><span class="kicker">Intendencia</span><h2>Nombre del Intendente</h2><p class="prose">Mensaje institucional del intendente para los vecinos. Este espacio se completa con la biografía, los ejes de gestión y los canales de contacto directo.</p><a class="btn btn--primary" href="#/contacto">Escribir a Intendencia</a></div>
     <div class="card" style="aspect-ratio:4/3;display:grid;place-items:center;background:var(--violeta)"><img src="img/logo-blanco.png" alt="" style="width:70%"></div></div></section>
