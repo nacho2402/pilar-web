@@ -114,15 +114,16 @@ document.addEventListener("keydown", e => {
 
 /* ---------- Componentes ---------- */
 const phead = (title, sub, crumbs = [], icon = "", img = null) => `
-<section class="phead${img ? " phead--img" : ""}">${img ? `<figure class="phead__media"><img src="${img.src}" alt="${img.alt}" loading="eager">${img.caption ? `<figcaption>${img.caption}</figcaption>` : ""}</figure>` : ""}<div class="wrap phead__txt">
+<section class="phead${img ? " phead--img" : ""}">${img ? `<figure class="phead__media"><img src="${img.src}" alt="${img.alt}" loading="eager"${img.pos ? ` style="object-position:${img.pos}"` : ""}>${img.caption ? `<figcaption>${img.caption}</figcaption>` : ""}</figure>` : ""}<div class="wrap phead__txt">
   <nav class="crumbs" aria-label="Migas de pan"><a href="#/">Inicio</a>${crumbs.map(c => `<span>/</span>${c[1] ? `<a href="${c[1]}">${c[0]}</a>` : `<b>${c[0]}</b>`}`).join("")}</nav>
   ${icon ? `<div class="phead__icon">${icon}</div>` : ""}
   <h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}
 </div></section>`;
 
 const tcard = t => `<a class="card tcard" href="#/tramites/${t.slug}">
-  <div class="tcard__ic">${t.icon}</div><h3>${t.titulo}</h3><p>${t.resumen}</p>
-  <div class="tcard__meta"><span class="pill">${cat(t.cat).nombre}</span>${t.turno ? '<span class="pill pill--sun"><i class=ic style=-webkit-mask-image:url(img/icons/calendar.png);mask-image:url(img/icons/calendar.png)></i> Con turno</span>' : ""}${t.online ? '<span class="pill pill--ok"><i class=ic style=-webkit-mask-image:url(img/icons/laptop.png);mask-image:url(img/icons/laptop.png)></i> Online</span>' : ""}</div></a>`;
+  <div class="tcard__media${t.foto ? "" : " tcard__media--plain"}">${t.foto ? `<img src="img/secciones/${t.foto.n}-sm.jpg" alt="" loading="lazy" style="object-position:${t.foto.pos}">` : ""}<span class="tcard__ic">${t.icon}</span></div>
+  <div class="tcard__body"><h3>${t.titulo}</h3><p>${t.resumen}</p>
+  <div class="tcard__meta"><span class="pill">${cat(t.cat).nombre}</span>${t.turno ? '<span class="pill pill--sun"><i class=ic style=-webkit-mask-image:url(img/icons/calendar.png);mask-image:url(img/icons/calendar.png)></i> Con turno</span>' : ""}${t.online ? '<span class="pill pill--ok"><i class=ic style=-webkit-mask-image:url(img/icons/laptop.png);mask-image:url(img/icons/laptop.png)></i> Online</span>' : ""}</div></div></a>`;
 
 const newsCard = n => `<a class="card news" href="#/noticias/${n.id}">
   <div class="news__img" style="background:${n.color}"><span class="news__cat">${n.cat}</span>${n.icon}</div>
@@ -214,7 +215,7 @@ pages.tramite = (q, slug) => {
   const reqHtml = full ? Object.entries(t.requisitos).map(([g, arr]) => `<div class="subgroup">${g}</div><ul class="checklist">${arr.map((r, i) => { const k = g + i; return `<li data-k="${esc(k)}" class="${checks[k] ? "done" : ""}" role="checkbox" aria-checked="${!!checks[k]}" tabindex="0"><div class="box"></div><span>${r}</span></li>`; }).join("")}</ul>`).join("") : "";
   const otros = TRAMITES.filter(x => x.cat === t.cat && x.slug !== slug).slice(0, 4);
 
-  main.innerHTML = phead(t.titulo, t.resumen, [["Trámites", "#/tramites"], [cat(t.cat).nombre, `#/tramites?cat=${t.cat}`], [t.titulo]], t.icon) + `
+  main.innerHTML = phead(t.titulo, t.resumen, [["Trámites", "#/tramites"], [cat(t.cat).nombre, `#/tramites?cat=${t.cat}`], [t.titulo]], t.icon, t.foto ? { src: `img/secciones/${t.foto.n}.jpg`, alt: t.foto.alt, pos: t.foto.pos } : null) + `
   <div class="wrap layout">
     <div>
       ${full ? `<div class="tabs" role="tablist">${sections.map(([id, n], i) => `<button class="tab" role="tab" aria-selected="${i === 0}" data-go="${id}">${n}</button>`).join("")}</div>
@@ -401,7 +402,7 @@ function calLink(t) {
 /* ---------- Guía comercial ---------- */
 pages.comercios = (q) => {
   let rubro = q.rubro || "Todos", texto = "", sel = q.id || null;
-  main.innerHTML = phead("Guía comercial de Pilar", "Encontrá comercios y servicios de la ciudad en el mapa y llegá con Google Maps. ¿Tenés un comercio? Registralo gratis.", [["Comercios"]], "<i class=ic style=-webkit-mask-image:url(img/icons/marker.png);mask-image:url(img/icons/marker.png)></i>") + `
+  main.innerHTML = phead("Guía comercial de Pilar", "Encontrá comercios y servicios de la ciudad en el mapa y llegá con Google Maps. ¿Tenés un comercio? Registralo gratis.", [["Comercios"]], "<i class=ic style=-webkit-mask-image:url(img/icons/marker.png);mask-image:url(img/icons/marker.png)></i>", { src: "img/secciones/comercios.jpg", alt: "Pago con el celular en un posnet de un comercio", caption: "Comercios de Pilar" }) + `
   <section class="section" style="padding-top:1.5rem"><div class="wrap">
     <div class="toolbar" style="justify-content:space-between"><div class="chips" id="rchips">${["Todos", ...RUBROS.map(r => r.id)].map(r => `<button class="chip ${r === rubro ? "on" : ""}" data-r="${r}">${r === "Todos" ? "Todos" : rubroIcon(r) + " " + r}</button>`).join("")}</div>
       <button class="btn btn--sun" id="altaBtn"><i class=ic style=-webkit-mask-image:url(img/icons/plus-math.png);mask-image:url(img/icons/plus-math.png)></i> Registrar mi comercio</button></div>

@@ -16,7 +16,7 @@ const CATEGORIAS = [
 
 const TRAMITES = [
   {
-    slug: "pasaporte", titulo: "Pasaporte", cat: "documentacion", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/passport.png);mask-image:url(img/icons/passport.png)></i>", turno: true, online: false, destacado: true,
+    slug: "pasaporte", foto: { n: "pasaporte", pos: "50% 45%", alt: "Pasaporte argentino en la mano" }, titulo: "Pasaporte", cat: "documentacion", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/passport.png);mask-image:url(img/icons/passport.png)></i>", turno: true, online: false, destacado: true,
     resumen: "Tramitá tu pasaporte argentino en el Centro de Documentación municipal, sin viajar a la ciudad de Córdoba.",
     que: "El pasaporte es el documento de viaje que acredita tu identidad y nacionalidad para salir del país. Lo emite el RENAPER y podés iniciarlo en el Centro de Documentación de Pilar, con turno previo. Tiene una validez de 10 años para mayores de 18 y de 5 años para menores.",
     requisitos: {
@@ -55,7 +55,7 @@ const TRAMITES = [
     ],
   },
   {
-    slug: "dni", titulo: "DNI", cat: "documentacion", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/identification-documents.png);mask-image:url(img/icons/identification-documents.png)></i>", turno: true, destacado: true,
+    slug: "dni", foto: { n: "dni", pos: "50% 40%", alt: "Documento Nacional de Identidad" }, titulo: "DNI", cat: "documentacion", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/identification-documents.png);mask-image:url(img/icons/identification-documents.png)></i>", turno: true, destacado: true,
     resumen: "Nuevo ejemplar, actualización de los 5–8 y 14 años, cambio de domicilio y extravío.",
     que: "Gestioná tu Documento Nacional de Identidad en el Registro Civil local. Incluye actualizaciones obligatorias, cambio de domicilio y nuevos ejemplares por robo o extravío.",
     requisitos: { "General": ["DNI anterior o denuncia de extravío.", "Constancia de domicilio si hay cambio.", "Para menores: presencia de madre, padre o tutor con DNI."] },
@@ -65,7 +65,7 @@ const TRAMITES = [
     faq: [["¿Cuándo tengo que actualizar el DNI?", "Entre los 5 y 8 años y a partir de los 14 años."]],
   },
   {
-    slug: "licencia-de-conducir", titulo: "Licencia de conducir", cat: "transito", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/car.png);mask-image:url(img/icons/car.png)></i>", turno: true, destacado: true,
+    slug: "licencia-de-conducir", foto: { n: "licencia", pos: "38% 50%", alt: "Licencia de conducir en un auto" }, titulo: "Licencia de conducir", cat: "transito", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/car.png);mask-image:url(img/icons/car.png)></i>", turno: true, destacado: true,
     resumen: "Original, renovación, ampliación de categoría y duplicado de tu licencia nacional.",
     que: "La Licencia Nacional de Conducir habilita a circular en todo el país. En Pilar podés tramitar el original, renovarla, ampliar categoría o pedir un duplicado.",
     requisitos: { "Original": ["DNI con domicilio en Pilar.", "Curso de educación vial aprobado.", "Examen psicofísico, teórico y práctico.", "Grupo sanguíneo.", "Libre deuda de infracciones (CENAT)."], "Renovación": ["DNI.", "Licencia anterior.", "Examen psicofísico.", "Pago del CENAT."] },
@@ -75,7 +75,7 @@ const TRAMITES = [
     faq: [["¿Puedo manejar con la licencia vencida?", "No. Hay 90 días de tolerancia solo si tenés turno de renovación."]],
   },
   {
-    slug: "habilitacion-comercial", titulo: "Habilitación comercial", cat: "comercio", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/shop.png);mask-image:url(img/icons/shop.png)></i>", turno: true, online: true, destacado: true,
+    slug: "habilitacion-comercial", titulo: "Habilitación comercial", cat: "comercio", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/shop.png);mask-image:url(img/icons/shop.png)></i>", turno: true, online: true,
     resumen: "Habilitá tu comercio, industria o servicio en la ciudad de Pilar.",
     que: "Todo local comercial, industrial o de servicios necesita la habilitación municipal para funcionar. El trámite verifica las condiciones de seguridad, higiene y uso de suelo.",
     requisitos: { "Personas humanas": ["DNI del titular.", "Constancia de CUIT/AFIP.", "Contrato de alquiler o escritura del local.", "Plano o croquis del local.", "Certificado de bomberos.", "Libre deuda de tasas municipales."], "Sociedades": ["Estatuto y acta de designación de autoridades.", "CUIT de la sociedad.", "Mismos requisitos del local."] },
@@ -85,7 +85,7 @@ const TRAMITES = [
     faq: [["¿Mi comercio aparece en la guía?", "Sí, una vez habilitado podés registrarlo en la Guía Comercial para que figure en el mapa."]],
   },
   {
-    slug: "tasas-municipales", titulo: "Pago de tasas municipales", cat: "tasas", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/bank-cards.png);mask-image:url(img/icons/bank-cards.png)></i>", online: true, destacado: true,
+    slug: "tasas-municipales", foto: { n: "comercios", pos: "50% 50%", alt: "Pago con el celular en un posnet" }, titulo: "Pago de tasas municipales", cat: "tasas", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/bank-cards.png);mask-image:url(img/icons/bank-cards.png)></i>", online: true, destacado: true,
     resumen: "Consultá y pagá la tasa de servicios a la propiedad, comercio y automotor.",
     que: "Consultá tu deuda, descargá cupones y pagá online con tarjeta, transferencia o en los puntos de cobro habilitados.",
     requisitos: { "General": ["Número de cuenta o partida.", "DNI o CUIT del titular."] },
@@ -94,10 +94,10 @@ const TRAMITES = [
     donde: { lugar: "Rentas Municipales", dir: "Palacio Municipal", horario: "Lunes a viernes de 7 a 13 hs", tel: "(03572) 000-000 int. 110" },
     faq: [["¿Puedo adherirme a débito automático?", "Sí, desde Rentas o en la oficina con tu CBU."]],
   },
-  { slug: "libre-deuda", titulo: "Certificado de libre deuda", cat: "tasas", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/document.png);mask-image:url(img/icons/document.png)></i>", online: true, destacado: true, resumen: "Solicitá el libre deuda de inmuebles, comercios o automotores." },
-  { slug: "patente-automotor", titulo: "Patente automotor", cat: "transito", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/suv.png);mask-image:url(img/icons/suv.png)></i>", online: true, resumen: "Alta, baja y pago del impuesto automotor municipal." },
-  { slug: "infracciones", titulo: "Consulta de infracciones", cat: "transito", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/traffic-light.png);mask-image:url(img/icons/traffic-light.png)></i>", online: true, resumen: "Consultá y pagá multas de tránsito o presentá un descargo." },
-  { slug: "partidas", titulo: "Partidas de nacimiento, matrimonio y defunción", cat: "documentacion", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/certificate.png);mask-image:url(img/icons/certificate.png)></i>", turno: true, resumen: "Pedí copias de actas del Registro Civil." },
+  { slug: "libre-deuda", titulo: "Certificado de libre deuda", cat: "tasas", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/document.png);mask-image:url(img/icons/document.png)></i>", online: true, resumen: "Solicitá el libre deuda de inmuebles, comercios o automotores." },
+  { slug: "patente-automotor", foto: { n: "patente", pos: "50% 50%", alt: "Patente Mercosur de un auto" }, titulo: "Patente automotor", cat: "transito", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/suv.png);mask-image:url(img/icons/suv.png)></i>", online: true, destacado: true, resumen: "Alta, baja y pago del impuesto automotor municipal." },
+  { slug: "infracciones", foto: { n: "infracciones", pos: "35% 40%", alt: "Persona consultando por teléfono" }, titulo: "Consulta de infracciones", cat: "transito", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/traffic-light.png);mask-image:url(img/icons/traffic-light.png)></i>", online: true, destacado: true, resumen: "Consultá y pagá multas de tránsito o presentá un descargo." },
+  { slug: "partidas", foto: { n: "partidas", pos: "50% 62%", alt: "Firma de un acta de matrimonio" }, titulo: "Partidas de nacimiento, matrimonio y defunción", cat: "documentacion", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/certificate.png);mask-image:url(img/icons/certificate.png)></i>", turno: true, resumen: "Pedí copias de actas del Registro Civil." },
   { slug: "planos-de-obra", titulo: "Presentación de planos de obra", cat: "obras", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/blueprint.png);mask-image:url(img/icons/blueprint.png)></i>", turno: true, resumen: "Permisos de edificación, ampliaciones y regularización de obras." },
   { slug: "conexion-servicios", titulo: "Conexión de agua y cloacas", cat: "obras", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/water-pipe.png);mask-image:url(img/icons/water-pipe.png)></i>", resumen: "Solicitá la conexión domiciliaria a la red." },
   { slug: "carnet-manipulador", titulo: "Carnet de manipulación de alimentos", cat: "comercio", icon: "<i class=ic style=-webkit-mask-image:url(img/icons/restaurant.png);mask-image:url(img/icons/restaurant.png)></i>", turno: true, resumen: "Curso y carnet obligatorio para trabajar con alimentos." },

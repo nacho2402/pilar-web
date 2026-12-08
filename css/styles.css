@@ -542,3 +542,18 @@ body.hc .card,body.hc .panel{border-width:2px}
   .rain{gap:.2rem;height:140px}
   .rain__m small{font-size:.6rem}
 }
+
+/* Tarjetas de trámite con foto */
+.tcard{padding:0;gap:0;overflow:hidden;display:flex;flex-direction:column}
+.tcard__media{position:relative;aspect-ratio:16/8;background:linear-gradient(135deg,var(--violeta) 0%,var(--violeta-700) 100%)}
+.tcard__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.tcard__media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(62,21,67,.55),rgba(62,21,67,0) 55%);pointer-events:none}
+.tcard__media--plain::before{content:"";position:absolute;right:4%;top:8%;width:34%;height:84%;background:url(../img/escudo-blanco.png) center/contain no-repeat;opacity:.1}
+.tcard__media--plain::after{display:none}
+.tcard:hover .tcard__media img{transform:scale(1.06)}
+.tcard .tcard__ic{position:absolute;left:1.1rem;bottom:-22px;z-index:2;width:48px;height:48px;border:3px solid #fff;box-shadow:var(--sombra-sm)}
+.tcard__body{display:flex;flex-direction:column;gap:.55rem;padding:2rem 1.35rem 1.35rem;flex:1}
+.tcard__body .tcard__meta{margin-top:auto}
+.phead--img h1{font-size:clamp(2rem,3.6vw,2.9rem);text-wrap:balance}
+.phead__media::before{background:linear-gradient(90deg,var(--violeta) 0%,rgba(93,34,99,.7) 9%,rgba(93,34,99,.18) 26%,rgba(93,34,99,0) 42%),linear-gradient(0deg,rgba(62,21,67,.4),rgba(62,21,67,0) 35%)}
+@media (max-width:760px){.phead__media::before{background:linear-gradient(0deg,var(--violeta) 0%,rgba(93,34,99,.4) 35%,rgba(93,34,99,0) 70%)}}
